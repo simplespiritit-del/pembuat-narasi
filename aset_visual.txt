@@ -1,0 +1,23 @@
+ASET VISUAL: DAFTAR ASET YANG DIPERLUKAN
+
+Selain narasi, buat daftar aset visual (gambar, video, logo, grafik, atau screenshot) yang perlu disiapkan untuk video ini. Jangan membagi narasi per scene dan jangan menulis gambaran visual per kalimat.
+
+FORMAT JAWABAN
+Keluarkan dua bagian dengan penanda persis seperti ini:
+
+=== NARASI ===
+(narasi, satu kalimat per baris, setiap kalimat diakhiri titik atau tanda tanya, lalu Enter)
+
+=== ASET ===
+- (aset 1)
+- (aset 2)
+- (aset 3)
+
+ATURAN DAFTAR ASET
+- Satu aset per baris, diawali tanda "- ".
+- Tulis spesifik dan bisa dicari: sebutkan nama produk, merek, atau jenis tampilan. Contoh: gambar Infinix GT 30 Pro, logo Oppo, grafik skor AnTuTu, screenshot pengaturan baterai, video rekaman gameplay.
+- Hanya sebut aset yang relevan dengan isi narasi. Jangan mengarang produk, angka, atau data yang tidak ada di materi.
+- Urutkan sesuai kemunculan di narasi. Tanpa duplikat, tanpa nomor scene, tanpa keterangan durasi.
+- Bagian NARASI hanya berisi narasi bersih tanpa penanda apa pun.
+
+Contoh di bagian CONTOH hanya menampilkan narasinya. Tetap keluarkan dua bagian di atas.

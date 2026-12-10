@@ -1,0 +1,32 @@
+CONTOH NARASI (hanya untuk referensi nada dan alur. Jangan menyalin isinya. Data pada contoh bersifat umum atau fiktif. Contoh sengaja lebih ringkas; panjang narasi sebenarnya tetap mengikuti aturan 150 sampai 165 kata. Ajakan pada contoh hanya ilustrasi; ikuti bagian AJAKAN pada prompt.)
+
+CONTOH 1 — Konten edukasi
+Materi: topik kenapa baterai lebih besar belum tentu lebih awet. Poin: efisiensi chipset, layar, optimasi sistem.
+Narasi:
+Kenapa baterai HP lima ribu mAh bisa lebih awet dari HP enam ribu mAh?
+Banyak orang mengira angka mAh paling besar otomatis paling tahan lama.
+Padahal mAh hanya menunjukkan kapasitas, bukan seberapa hemat HP memakainya.
+Pertama, chipset.
+Chipset yang lebih efisien menghabiskan daya lebih sedikit untuk pekerjaan yang sama.
+Kedua, layar.
+Layar dengan refresh rate tinggi dan kecerahan maksimal memakai baterai lebih banyak, apalagi kalau terus dipakai di pengaturan tertinggi.
+Ketiga, optimasi sistem.
+Sistem yang rapi bisa mengatur aplikasi di latar belakang, sehingga tidak boros diam-diam.
+Jadi, dua HP dengan kapasitas berbeda bisa punya daya tahan yang berdekatan, atau malah terbalik.
+Sebelum membeli, jangan hanya melihat angka mAh.
+Perhatikan juga chipset, layar, dan hasil pengujian daya tahan dari sumber yang bisa dipercaya.
+Follow Simple Spirit untuk tips HP yang mudah dipahami.
+
+CONTOH 2 — Konten affiliate aksesoris (dengan ajakan checkout dan follow)
+Materi: produk charger GaN enam puluh lima watt (contoh fiktif). Fungsi: mengisi daya HP dan laptop. Fitur: dua port USB-C, ukuran ringkas. Kekurangan: kabel tidak termasuk.
+Narasi:
+Pernah bawa charger HP dan charger laptop sekaligus sampai tas terasa penuh?
+Masalahnya, setiap perangkat biasanya punya charger sendiri.
+Ukurannya besar, kabelnya banyak, dan colokan sering tidak cukup.
+Sebagai solusi, ada charger GaN enam puluh lima watt dengan dua port USB-C.
+Dengan satu charger ini, kalian bisa mengisi daya HP dan laptop yang mendukung USB-C.
+Ukurannya juga ringkas, jadi lebih nyaman dimasukkan ke tas.
+Satu hal yang perlu diperhatikan, kabel tidak termasuk di dalam paket, jadi pastikan kalian sudah punya kabel USB-C yang mendukung daya sesuai kebutuhan.
+Charger seperti ini cocok untuk kalian yang sering bepergian dan ingin membawa perlengkapan lebih sedikit.
+Kalau memang sedang membutuhkan charger baru, silakan cek tautan di kiri bawah.
+Follow Simple Spirit untuk rekomendasi HP selanjutnya.

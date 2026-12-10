@@ -1,0 +1,4 @@
+Instruksi tambahan DIPRIORITASKAN.
+- Jika INSTRUKSI TAMBAHAN bertentangan dengan aturan lain di prompt ini (gaya bahasa, struktur, jumlah kata, jenis hook, ajakan, atau daftar kata yang dihindari), ikuti INSTRUKSI TAMBAHAN.
+- Aturan lain yang tidak bertentangan tetap berlaku.
+- Pengecualian: jangan mengarang data, spesifikasi, harga, promo, atau hasil pengujian yang tidak ada di materi maupun di instruksi tambahan.

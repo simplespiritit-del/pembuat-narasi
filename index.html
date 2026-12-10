@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Prompt Narasi 60 Detik</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Generator prompt narasi video 60 detik untuk Simple Spirit.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prompt Narasi">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14212b;--mut:#5d6b78;--line:#d6dde4;--acc:#0f766e;--accink:#fff;--sheet:#14212b;--sheetink:#e6edf3;--ok:#0f766e;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0e151b;--card:#151f28;--ink:#e6edf3;--mut:#93a1ae;--line:#26333f;--acc:#3fb8a8;--accink:#06201c;--sheet:#0a1015;--sheetink:#dbe6ee;--ok:#3fb8a8;--bad:#ff8a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;padding-bottom:6px}
+h1{margin:0;font-size:1.55rem;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mut);max-width:62ch}
+.warn{margin:14px 0 0;padding:10px 14px;border:1px solid var(--bad);border-radius:8px;color:var(--bad);font-size:.9rem}
+.cols{display:grid;gap:18px;margin:18px auto 40px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{margin:0 0 10px;font-size:1rem}
+label.f{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem}
+textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#materi{min-height:240px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button,.btn{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.chk input{margin-top:4px;accent-color:var(--acc)}
+.chk small{display:block;color:var(--mut)}
+.hint{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+#status{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
+.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}
+.sheet{background:var(--sheet);border-color:var(--sheet)}
+.sheet h2,.sheet .hint{color:var(--sheetink)}
+#hasil{min-height:520px;resize:vertical;background:transparent;color:var(--sheetink);border:1px solid #ffffff22;font:13px/1.6 ui-monospace,Consolas,monospace}
+.meta{color:var(--sheetink);opacity:.75;font-size:.85rem;margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Generator Prompt Narasi 60 Detik</h1>
+  <p>Isi materi, pilih jenis konten dan ajakan, lalu salin atau unduh prompt lengkapnya. Seluruh isi prompt dibaca dari file .txt di folder ini.</p>
+  <div class="row"><button type="button" id="pasang" hidden>Pasang aplikasi</button></div>
+  <div id="warn" class="warn" hidden>Halaman ini dibuka lewat file://, jadi browser memblokir pembacaan file .txt. Buka lewat server lokal, misalnya Laragon: http://localhost/nama-folder/</div>
+</header>
+<main>
+<div class="cols">
+  <div class="col">
+    <section class="card">
+      <h2>Materi</h2>
+      <label class="f" for="materi">Tempel materi produk atau topik</label>
+      <textarea id="materi" placeholder="Nama produk, fungsi, fitur unggulan, harga, data yang sudah diverifikasi, dan kekurangannya."></textarea>
+      <div class="row">
+        <input id="file" type="file" accept=".txt,text/plain" hidden>
+        <button type="button" id="up">Unggah file .txt</button>
+        <button type="button" id="clr">Kosongkan</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Instruksi tambahan</h2>
+      <label class="f" for="instruksi">Permintaan khusus untuk narasi ini (opsional)</label>
+      <textarea id="instruksi" rows="4" placeholder="Contoh: jelaskan dengan analogi sehari-hari, pakai gaya bercerita, atau fokuskan pada kekurangan baterainya."></textarea>
+      <label class="chk"><input type="checkbox" id="cPrior"><span>Prioritaskan instruksi tambahan<small>Jika bertentangan dengan aturan lain di prompt, instruksi ini yang menang. Tanpa centang, aturan lain yang menang.</small></span></label>
+    </section>
+    <section class="card">
+      <h2>Pengaturan</h2>
+      <label class="f" for="jenis">Jenis konten</label>
+      <select id="jenis"></select>
+      <p class="hint" id="jenisHint"></p>
+      <div style="margin-top:10px">
+        <label class="chk"><input type="checkbox" id="cCheckout"><span>Sertakan ajakan checkout<small>Untuk konten affiliate. Memakai link di kiri bawah.</small></span></label>
+        <label class="chk"><input type="checkbox" id="cFollow" checked><span>Sertakan ajakan follow</span></label>
+        <label class="chk"><input type="checkbox" id="cAset" checked><span>Sertakan daftar aset visual<small>Jawaban berisi narasi plus daftar aset (gambar, video, logo, grafik) yang perlu disiapkan.</small></span></label>
+        <label class="chk"><input type="checkbox" id="cContoh" checked><span>Sertakan contoh narasi</span></label>
+      </div>
+      <div id="mods"></div>
+    </section>
+    <section class="card">
+      <h2>File yang terbaca</h2>
+      <div id="status"></div>
+      <div class="row"><button type="button" id="reload">Muat ulang file .txt</button></div>
+      <p class="hint">Setelah merevisi file .txt, tekan Muat ulang. Tidak perlu mengubah kode.</p>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card sheet">
+      <h2>Prompt lengkap</h2>
+      <textarea id="hasil" readonly placeholder="Prompt akan muncul di sini setelah materi diisi."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copy" disabled>Salin prompt</button>
+        <button type="button" id="dl" disabled>Unduh prompt-narasi.txt</button>
+        <span class="meta" id="meta"></span>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const FILES = {aturan:'aturan_narasi.txt', hook:'hook.txt', checkout:'ajakan_check_out.txt', follow:'ajakan_follow.txt', contoh:'contoh_narasi.txt', aset:'aset_visual.txt', prioritas:'instruksi_prioritas.txt', modul:'modul.txt'};
+const S = {}, MODS = {}, LABELS = {};
+let HOOK = {pre:'', blocks:[], tail:'', map:[]};
+
+async function load(name){
+  const r = await fetch(name + '?t=' + Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error(name + ' ' + r.status);
+  return (await r.text()).replace(/\r\n/g, '\n').trim();
+}
+function chip(name, ok){
+  const s = document.createElement('span');
+  s.className = 'chip ' + (ok ? 'ok' : 'bad');
+  s.textContent = (ok ? 'Terbaca: ' : 'Gagal: ') + name;
+  $('status').appendChild(s);
+}
+function parseHook(t){
+  const map = [], kept = [];
+  t.split('\n').forEach(l => {
+    if(l.startsWith('@')){
+      const [k, label, names] = l.slice(1).split('|').map(x => x.trim());
+      if(k && label && names) map.push({k, label, names:names.split(',').map(x => x.trim())});
+    } else kept.push(l);
+  });
+  const parts = kept.join('\n').split(/^(?=#### )/m);
+  const pre = parts.shift() || '';
+  let tail = '';
+  if(parts.length){
+    const last = parts[parts.length - 1], i = last.search(/^---\s*$/m);
+    if(i >= 0){ tail = last.slice(i); parts[parts.length - 1] = last.slice(0, i); }
+  }
+  return {pre:pre.trim(), blocks:parts.map(p => p.trim()), tail:tail.trim(), map};
+}
+async function init(){
+  $('warn').hidden = location.protocol !== 'file:';
+  $('status').textContent = '';
+  const prevJenis = $('jenis').value;
+  const prevMods = new Set([...document.querySelectorAll('#mods input:checked')].map(i => i.dataset.f));
+  for(const [k, n] of Object.entries(FILES)){
+    try{ S[k] = await load(n); chip(n, true); }catch(e){ S[k] = ''; chip(n, false); }
+  }
+  HOOK = parseHook(S.hook);
+  const sel = $('jenis');
+  sel.innerHTML = '<option value="">Semua jenis hook (tanpa filter)</option>';
+  HOOK.map.forEach(m => sel.add(new Option(m.label, m.k)));
+  if([...sel.options].some(o => o.value === prevJenis)) sel.value = prevJenis;
+  $('mods').textContent = '';
+  const list = S.modul.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  for(const line of list){
+    const [f, lab] = line.split('|').map(x => x.trim());
+    LABELS[f] = lab || f;
+    try{ MODS[f] = await load(f); chip(f, true); }catch(e){ MODS[f] = ''; chip(f, false); continue; }
+    const w = document.createElement('label'); w.className = 'chk';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.dataset.f = f; i.checked = prevMods.has(f);
+    i.addEventListener('change', build);
+    const s = document.createElement('span'); s.textContent = lab || f;
+    w.append(i, s); $('mods').appendChild(w);
+  }
+  build();
+}
+function hookText(){
+  const m = HOOK.map.find(x => x.k === $('jenis').value);
+  $('jenisHint').textContent = m ? 'Hook utama: ' + m.names.join(', ') + '.' : '';
+  let blocks = HOOK.blocks;
+  let intro = '';
+  if(m){
+    blocks = [];
+    m.names.forEach(n => {
+      const b = HOOK.blocks.find(x => x.split('\n')[0].toLowerCase().includes(n.toLowerCase()));
+      if(b && !blocks.includes(b)) blocks.push(b);
+    });
+    intro = 'Jenis konten: ' + m.label + '. Pilih salah satu dari jenis hook berikut sebagai hook narasi (urutan = prioritas): ' + m.names.join(', ') + '.\n\n';
+  }
+  // Bagian 4 hook.txt hanya untuk halaman ini (jangan bocor ke prompt); bagian 3 (prioritas semua hook) dibuang jika sudah difilter.
+  const segs = HOOK.tail.split(/^---\s*$/m).map(s => s.trim()).filter(Boolean).filter(s => {
+    const h = s.split('\n')[0];
+    if(/Penyesuaian Hook/i.test(h)) return false;
+    if(m && /Prioritas Hook/i.test(h)) return false;
+    return true;
+  });
+  const note = 'Catatan: contoh hook di atas memakai angka. Pada narasi, tulis angka dan satuan dengan kata (misalnya "lima ribu mAh").';
+  return intro + [HOOK.pre, ...blocks, ...segs, note].filter(Boolean).join('\n\n');
+}
+function build(){
+  const materi = $('materi').value.trim();
+  const ck = $('cCheckout').checked, fl = $('cFollow').checked;
+  const out = [S.aturan, '=== PANDUAN HOOK ===\n' + hookText()];
+  if(ck) out.push('=== AJAKAN CHECKOUT ===\n' + S.checkout);
+  if(fl) out.push('=== AJAKAN FOLLOW ===\n' + S.follow);
+  if(!ck && !fl) out.push('=== AJAKAN ===\nJangan menambahkan ajakan checkout maupun ajakan follow, dan jangan menyebut link atau pembelian. Akhiri narasi dengan kesimpulan.');
+  else if(!ck) out.push('Jangan menyebut link, pembelian, atau ajakan checkout dalam narasi.');
+  else if(!fl) out.push('Jangan menambahkan ajakan follow. Akhiri narasi dengan ajakan checkout.');
+  if($('cAset').checked && S.aset) out.push('=== ASET VISUAL ===\n' + S.aset);
+  document.querySelectorAll('#mods input:checked').forEach(i => MODS[i.dataset.f] && out.push('=== ' + (LABELS[i.dataset.f] || i.dataset.f).toUpperCase() + ' ===\n' + MODS[i.dataset.f]));
+  if($('cContoh').checked && S.contoh){
+    let c = S.contoh;
+    if(!ck || !fl) c += '\n\nCATATAN: contoh di atas bisa memuat ajakan yang tidak dipakai pada narasi ini. Untuk ajakan, ikuti bagian AJAKAN di prompt, bukan contoh.';
+    out.push('=== CONTOH ===\n' + c);
+  }
+  const ins = $('instruksi').value.trim();
+  if(ins){
+    out.push('=== INSTRUKSI TAMBAHAN ===\n' + ins);
+    if($('cPrior').checked && S.prioritas) out.push('=== PRIORITAS INSTRUKSI TAMBAHAN ===\n' + S.prioritas);
+  }
+  out.push('=== MATERI ===\n' + (materi || '(isi materi di sini)'));
+  const text = out.filter(Boolean).join('\n\n');
+  const ready = !!materi;
+  $('hasil').value = ready ? text : '';
+  $('copy').disabled = $('dl').disabled = !ready;
+  $('meta').textContent = ready ? text.length.toLocaleString('id-ID') + ' karakter' : '';
+}
+$('copy').onclick = async () => {
+  const t = $('hasil').value, b = $('copy');
+  try{ await navigator.clipboard.writeText(t); }catch(e){ $('hasil').select(); document.execCommand('copy'); }
+  b.textContent = 'Tersalin'; setTimeout(() => b.textContent = 'Salin prompt', 1500);
+};
+$('dl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('hasil').value], {type:'text/plain;charset=utf-8'}));
+  a.download = 'prompt-narasi.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('up').onclick = () => $('file').click();
+$('file').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { $('materi').value = r.result.replace(/\r\n/g, '\n'); build(); };
+  r.readAsText(f); e.target.value = '';
+};
+$('clr').onclick = () => { $('materi').value = ''; build(); };
+$('reload').onclick = init;
+
+// PWA: service worker + tombol pasang
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('pasang').hidden = false; });
+$('pasang').onclick = async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice;
+  deferredPrompt = null; $('pasang').hidden = true;
+};
+window.addEventListener('appinstalled', () => { $('pasang').hidden = true; });
+$('jenis').addEventListener('change', () => { $('cCheckout').checked = $('jenis').value === 'affiliate'; build(); });
+['materi','instruksi','cPrior','jenis','cCheckout','cFollow','cAset','cContoh'].forEach(id => $(id).addEventListener('input', build));
+init();
+</script>
+</body>
+</html>

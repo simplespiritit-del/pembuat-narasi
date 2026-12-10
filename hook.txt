@@ -1,0 +1,249 @@
+# SIMPLE SPIRIT — HOOK WRITING SKILL
+## Pedoman Membuat Hook Video Teknologi Smartphone
+
+### 1. Identitas dan Karakter Hook Simple Spirit
+
+Hook adalah kalimat pembuka video yang bertujuan menghentikan scrolling, membangun rasa penasaran, dan membuat audiens tertarik mengikuti pembahasan.
+
+Karakter hook Simple Spirit:
+
+- Natural, sederhana, dan mudah dipahami orang awam.
+- Informatif, bukan sekadar sensasional.
+- Memancing rasa penasaran tanpa menipu ekspektasi penonton.
+- Mengangkat masalah, fakta, kelebihan, kekurangan, atau kebutuhan pengguna HP.
+- Tidak menggunakan bahasa terlalu formal, kaku, atau berlebihan.
+- Tidak menggunakan gaya bahasa seperti sales yang terlalu memaksa.
+- Langsung membahas inti persoalan.
+- Memakai sapaan "kalian" (bukan "kamu") agar konsisten dengan seluruh narasi.
+
+**Prinsip utama: Buat audiens merasa ada informasi penting yang perlu mereka ketahui sebelum memilih atau menggunakan HP.**
+
+---
+
+### 2. Jenis Hook dan Penerapannya
+
+#### A. Question Hook (Hook Pertanyaan)
+
+Tujuan: Membuat audiens berpikir dan merasa bahwa pertanyaan tersebut relevan dengan pengalaman mereka.
+
+Pola kalimat:
+- Kenapa bisa [fenomena smartphone]?
+- Benarkah [anggapan umum tentang HP]?
+- Kok bisa [fakta yang menarik]?
+- Apa benar [pertanyaan yang sering muncul]?
+- Pernah mengalami [masalah pengguna HP]?
+
+Contoh Simple Spirit:
+- Kenapa HP dengan RAM 12 GB belum tentu lebih kencang dari RAM 8 GB?
+- Benarkah semakin besar megapiksel kamera, semakin bagus hasil fotonya?
+- Kok bisa HP gaming justru kurang cocok untuk fotografi?
+- Kenapa baterai HP 5.000 mAh bisa lebih awet dari HP 6.000 mAh?
+
+#### B. Educative Hook (Hook Edukasi)
+
+Tujuan: Menawarkan pengetahuan atau solusi yang bermanfaat bagi audiens.
+
+Pola kalimat:
+- Begini cara [mencapai tujuan].
+- Ini alasan kenapa [fenomena].
+- Kenali [fitur/teknologi] sebelum membeli HP.
+- Kalau ingin [tujuan], perhatikan hal ini.
+- Ada beberapa hal yang perlu kalian ketahui tentang [topik].
+
+Contoh Simple Spirit:
+- Begini cara mengetahui HP yang cocok untuk gaming.
+- Ini cara membedakan layar AMOLED dan IPS sebelum membeli HP.
+- Kalau ingin HP awet dipakai bertahun-tahun, perhatikan tiga hal ini.
+- Kenali perbedaan UFS 2.2 dan UFS 4.0 sebelum membeli HP.
+
+#### C. Negative Hook (Hook Negatif)
+
+Tujuan: Mengoreksi kesalahan umum, memberikan peringatan, atau membongkar anggapan yang kurang tepat.
+
+Pola kalimat:
+- Jangan langsung [melakukan sesuatu] sebelum mengetahui ini.
+- Hindari [kesalahan] kalau kalian ingin [tujuan].
+- Jangan sampai salah memilih [produk].
+- Ternyata [anggapan umum] belum tentu benar.
+- Ini kesalahan yang sering dilakukan saat [aktivitas].
+
+Contoh Simple Spirit:
+- Jangan langsung membeli HP hanya karena RAM-nya besar.
+- Jangan salah pilih HP gaming kalau kalian ingin bermain dalam waktu lama.
+- Jangan tertipu angka megapiksel saat memilih kamera HP.
+- Jangan menganggap semua HP dengan fast charging 67W punya kecepatan pengisian yang sama.
+
+Catatan: Gunakan nada mengedukasi, bukan menyalahkan audiens.
+
+#### D. Data-Based Hook (Hook Berbasis Data)
+
+Tujuan: Menarik perhatian menggunakan angka, hasil pengujian, spesifikasi, atau perbandingan konkret.
+
+Pola kalimat:
+- HP ini mendapatkan skor [angka] di AnTuTu.
+- Dengan harga [harga], HP ini sudah menawarkan [fitur].
+- Selisih [angka] ternyata bisa memberikan perbedaan [hasil].
+- Berdasarkan pengujian [sumber], [fakta].
+- Hanya dengan [spesifikasi], HP ini mampu [kemampuan].
+
+Contoh Simple Spirit:
+- HP 2 jutaan ini ternyata mampu mendapatkan skor AnTuTu lebih dari 800 ribu.
+- Dengan baterai 7.000 mAh, HP ini menawarkan daya tahan yang menarik di kelasnya.
+- Selisih harga 500 ribu ternyata memberikan perbedaan chipset yang cukup jauh.
+- HP dengan chipset yang sama ternyata bisa menghasilkan performa gaming berbeda.
+
+Catatan penting:
+Gunakan data yang benar-benar tersedia di materi dan sudah diverifikasi. Jangan membuat statistik, hasil pengujian, atau klaim yang tidak memiliki sumber.
+
+#### E. Curiosity Hook (Hook Rasa Penasaran)
+
+Tujuan: Membuat audiens ingin mengetahui kelanjutan informasi karena ada fakta menarik atau sesuatu yang tidak terduga.
+
+Pola kalimat:
+- Ternyata ada alasan kenapa [fenomena].
+- Siapa sangka [fakta menarik].
+- Ada satu hal yang jarang diperhatikan dari [produk].
+- Kelihatannya biasa saja, tapi [fakta].
+- Coba perhatikan bagian ini dari [produk].
+- Ternyata bukan cuma [anggapan umum].
+
+Contoh Simple Spirit:
+- Ternyata ada satu fitur HP yang bisa membantu menjaga kesehatan baterai saat bermain game.
+- Kelihatannya sama-sama 120Hz, tapi pengalaman layarnya belum tentu sama.
+- Ada satu hal yang sering dilupakan saat membeli HP dengan chipset kencang.
+- Ternyata bukan cuma chipset yang menentukan kelancaran bermain game.
+
+#### F. Controversial Hook (Hook Kontra-Opini)
+
+Tujuan: Menantang pendapat umum dengan fakta atau sudut pandang yang berbeda.
+
+Pola kalimat:
+- HP mahal belum tentu [keunggulan].
+- Jangan salah, [anggapan umum] belum tentu benar.
+- Menurut saya, [pendapat yang memiliki alasan].
+- Tidak semua [kategori produk] cocok untuk [kebutuhan].
+- Ternyata HP yang lebih murah bisa lebih unggul dalam hal [aspek].
+
+Contoh Simple Spirit:
+- HP mahal belum tentu menjadi pilihan yang paling cocok untuk gaming.
+- Chipset paling kencang belum tentu membuat sebuah HP menjadi pilihan yang paling cocok.
+- Menurut saya, HP dengan kamera paling bagus belum tentu cocok untuk semua orang.
+- HP gaming tidak selalu menjadi pilihan yang paling cocok untuk penggunaan sehari-hari.
+
+Catatan: Pendapat harus memiliki alasan dan pembahasan yang mendukung. Hindari kontroversi yang hanya bertujuan memancing perdebatan.
+
+#### G. FOMO Hook (Hook Takut Ketinggalan Informasi)
+
+Tujuan: Membuat audiens merasa perlu mengetahui informasi yang sedang relevan, terutama ketika ada perkembangan teknologi atau pilihan produk menarik.
+
+Pola kalimat:
+- Jangan sampai kalian melewatkan [informasi penting].
+- Sebelum membeli HP tahun ini, ketahui dulu [informasi].
+- Kalau sedang mencari HP [kategori], jangan lewatkan pilihan ini.
+- Ada beberapa HP yang mulai menarik perhatian karena [alasan].
+- Ini perkembangan teknologi HP yang perlu kalian ketahui.
+
+Contoh Simple Spirit:
+- Sebelum membeli HP 3 jutaan, ada beberapa pilihan baru yang perlu kalian pertimbangkan.
+- Jangan sampai salah beli, karena sekarang sudah ada HP dengan spesifikasi lebih menarik di kelas harganya.
+- Kalau sedang mencari HP gaming, beberapa pilihan terbaru ini layak masuk daftar pertimbangan.
+
+Catatan: FOMO harus berdasarkan relevansi nyata, bukan menciptakan ketakutan atau kelangkaan palsu.
+
+#### H. Urgency Hook (Hook Mendesak)
+
+Tujuan: Mendorong audiens segera mengambil tindakan ketika memang ada alasan nyata untuk tidak menunda.
+
+Pola kalimat:
+- Kalau sedang mencari [produk], sekarang bisa jadi waktu yang tepat untuk mempertimbangkannya.
+- Sebelum promo berakhir, perhatikan [informasi].
+- Kalau harga masih [harga terverifikasi], pilihan ini menarik untuk dipertimbangkan.
+- Jangan lewatkan kesempatan [penawaran yang benar-benar tersedia].
+
+Contoh Simple Spirit:
+- Kalau sedang mencari charger fast charging, produk ini sedang menawarkan promo yang cukup menarik.
+- Harga HP ini sedang turun, dan sekarang selisihnya dengan kompetitor semakin menarik.
+- Kalau memang sudah membutuhkan kabel charger baru, ada baiknya cek penawaran yang sedang tersedia.
+
+Catatan: Khusus konten affiliate, jangan mengarang batas waktu promo, stok terbatas, atau harga termurah. Pakai hook ini hanya jika materi memuat informasi promo atau harga yang benar-benar tersedia.
+
+#### I. Problem-Solution Hook (Hook Masalah dan Solusi)
+
+Tujuan: Menunjukkan masalah nyata yang sering dialami pengguna, lalu langsung mengarahkan ke solusi atau produk yang relevan.
+
+Pola kalimat:
+- Sering [masalah]? Ini yang perlu kalian perhatikan.
+- Bosan dengan [masalah]? Coba perhatikan [solusi].
+- [Masalah] bikin repot, padahal ada cara yang lebih praktis.
+- Kalau [masalah] sering terjadi, mungkin kalian butuh [solusi].
+
+Contoh Simple Spirit:
+- Sering bingung mencari kabel charger yang awet? Perhatikan bahan kabelnya.
+- Pegal memegang HP saat menonton video? Ada aksesoris yang bisa membantu.
+- Baterai HP cepat panas saat mengisi daya? Mungkin masalahnya ada di charger.
+- Tas penuh karena membawa banyak charger? Satu charger ringkas bisa jadi solusinya.
+
+Catatan: Masalah harus nyata dan dekat dengan audiens. Solusi tidak boleh dilebih-lebihkan dan harus sesuai fitur yang ada di materi.
+
+---
+
+### 3. Prioritas Hook untuk Konten Simple Spirit
+
+Tidak semua jenis hook harus digunakan dengan frekuensi yang sama.
+
+Prioritas penggunaan:
+
+1. Curiosity Hook — untuk membangun rasa penasaran.
+2. Question Hook — untuk mengangkat masalah yang dekat dengan audiens.
+3. Educative Hook — untuk memberikan nilai edukasi.
+4. Data-Based Hook — untuk memperkuat kredibilitas.
+5. Negative Hook — untuk mengoreksi kesalahpahaman.
+6. Controversial Hook — untuk menghadirkan sudut pandang berbeda.
+7. FOMO Hook — untuk informasi produk dan perkembangan terbaru.
+8. Urgency Hook — terutama untuk konten promosi dan affiliate.
+9. Problem-Solution Hook — terutama untuk konten affiliate aksesoris.
+
+---
+
+### 4. Penyesuaian Hook Berdasarkan Jenis Konten
+
+Pilih hook utama sesuai jenis konten. Baris yang diawali tanda @ dibaca oleh halaman index untuk membuat pilihan jenis konten dan menyaring hook. Formatnya: @kode | Nama jenis konten | Hook1, Hook2, Hook3 (urutan = prioritas).
+
+@edukasi | Konten edukasi smartphone | Question, Curiosity, Educative, Negative
+@rekomendasi | Konten rekomendasi HP | Data-Based, Curiosity, Question, FOMO
+@perbandingan | Konten perbandingan HP | Controversial, Question, Data-Based
+@kekurangan | Konten kelebihan dan kekurangan HP | Curiosity, Negative, Controversial
+@affiliate | Konten affiliate aksesoris HP | Question, Problem-Solution, Educative, Urgency
+
+---
+
+### 5. Standar Kualitas Hook Simple Spirit
+
+Sebelum menggunakan hook, pastikan memenuhi kriteria berikut:
+
+- Mudah dipahami ketika hanya didengar sekali.
+- Tidak terlalu panjang: idealnya satu sampai dua kalimat pendek, sekitar 10 sampai 25 kata (kurang dari 5 detik).
+- Memiliki satu ide utama.
+- Relevan dengan kebutuhan pengguna HP.
+- Memiliki hubungan langsung dengan isi video.
+- Tidak mengandung klaim yang belum terbukti.
+- Tidak menggunakan clickbait yang mengecewakan audiens.
+- Terdengar seperti seseorang yang sedang berbagi informasi, bukan sedang membaca iklan.
+
+**Hindari gaya bahasa:**
+- "Kalian wajib banget punya HP ini!"
+- "HP ini paling gila sepanjang masa!"
+- "Dijamin kalian bakal menyesal!"
+- "HP ini menghancurkan semua kompetitornya!"
+
+Kecuali memang ada konteks dan bukti kuat yang mendukung klaim tersebut.
+
+### 6. Prinsip Akhir
+
+Simple Spirit bukan akun yang sekadar membuat orang tertarik melihat sebuah HP.
+
+Simple Spirit membantu audiens memahami teknologi, mengetahui kelebihan dan kekurangan produk, serta mendapatkan bahan pertimbangan sebelum membeli.
+
+Karena itu, setiap hook harus menjawab satu pertanyaan:
+
+**"Mengapa seseorang perlu berhenti scrolling dan mendengarkan informasi ini?"**
