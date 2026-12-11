@@ -1,5 +1,5 @@
-# SIMPLE SPIRIT — HOOK WRITING SKILL
-## Pedoman Membuat Hook Video Teknologi Smartphone
+
+## Pedoman Membuat Hook
 
 ### 1. Identitas dan Karakter Hook Simple Spirit
 
@@ -8,17 +8,6 @@ Hook adalah kalimat pembuka video yang bertujuan menghentikan scrolling, membang
 Karakter hook Simple Spirit:
 
 - Natural, sederhana, dan mudah dipahami orang awam.
-- Informatif, bukan sekadar sensasional.
-- Memancing rasa penasaran tanpa menipu ekspektasi penonton.
-- Mengangkat masalah, fakta, kelebihan, kekurangan, atau kebutuhan pengguna HP.
-- Tidak menggunakan bahasa terlalu formal, kaku, atau berlebihan.
-- Tidak menggunakan gaya bahasa seperti sales yang terlalu memaksa.
-- Langsung membahas inti persoalan.
-- Memakai sapaan "kalian" (bukan "kamu") agar konsisten dengan seluruh narasi.
-
-**Prinsip utama: Buat audiens merasa ada informasi penting yang perlu mereka ketahui sebelum memilih atau menggunakan HP.**
-
----
 
 ### 2. Jenis Hook dan Penerapannya
 
@@ -33,7 +22,7 @@ Pola kalimat:
 - Apa benar [pertanyaan yang sering muncul]?
 - Pernah mengalami [masalah pengguna HP]?
 
-Contoh Simple Spirit:
+Contoh :
 - Kenapa HP dengan RAM 12 GB belum tentu lebih kencang dari RAM 8 GB?
 - Benarkah semakin besar megapiksel kamera, semakin bagus hasil fotonya?
 - Kok bisa HP gaming justru kurang cocok untuk fotografi?
@@ -50,7 +39,7 @@ Pola kalimat:
 - Kalau ingin [tujuan], perhatikan hal ini.
 - Ada beberapa hal yang perlu kalian ketahui tentang [topik].
 
-Contoh Simple Spirit:
+Contoh:
 - Begini cara mengetahui HP yang cocok untuk gaming.
 - Ini cara membedakan layar AMOLED dan IPS sebelum membeli HP.
 - Kalau ingin HP awet dipakai bertahun-tahun, perhatikan tiga hal ini.
@@ -67,7 +56,7 @@ Pola kalimat:
 - Ternyata [anggapan umum] belum tentu benar.
 - Ini kesalahan yang sering dilakukan saat [aktivitas].
 
-Contoh Simple Spirit:
+Contoh:
 - Jangan langsung membeli HP hanya karena RAM-nya besar.
 - Jangan salah pilih HP gaming kalau kalian ingin bermain dalam waktu lama.
 - Jangan tertipu angka megapiksel saat memilih kamera HP.
@@ -86,7 +75,7 @@ Pola kalimat:
 - Berdasarkan pengujian [sumber], [fakta].
 - Hanya dengan [spesifikasi], HP ini mampu [kemampuan].
 
-Contoh Simple Spirit:
+Contoh:
 - HP 2 jutaan ini ternyata mampu mendapatkan skor AnTuTu lebih dari 800 ribu.
 - Dengan baterai 7.000 mAh, HP ini menawarkan daya tahan yang menarik di kelasnya.
 - Selisih harga 500 ribu ternyata memberikan perbedaan chipset yang cukup jauh.
@@ -107,7 +96,7 @@ Pola kalimat:
 - Coba perhatikan bagian ini dari [produk].
 - Ternyata bukan cuma [anggapan umum].
 
-Contoh Simple Spirit:
+Contoh:
 - Ternyata ada satu fitur HP yang bisa membantu menjaga kesehatan baterai saat bermain game.
 - Kelihatannya sama-sama 120Hz, tapi pengalaman layarnya belum tentu sama.
 - Ada satu hal yang sering dilupakan saat membeli HP dengan chipset kencang.
@@ -124,7 +113,7 @@ Pola kalimat:
 - Tidak semua [kategori produk] cocok untuk [kebutuhan].
 - Ternyata HP yang lebih murah bisa lebih unggul dalam hal [aspek].
 
-Contoh Simple Spirit:
+Contoh:
 - HP mahal belum tentu menjadi pilihan yang paling cocok untuk gaming.
 - Chipset paling kencang belum tentu membuat sebuah HP menjadi pilihan yang paling cocok.
 - Menurut saya, HP dengan kamera paling bagus belum tentu cocok untuk semua orang.
@@ -143,7 +132,7 @@ Pola kalimat:
 - Ada beberapa HP yang mulai menarik perhatian karena [alasan].
 - Ini perkembangan teknologi HP yang perlu kalian ketahui.
 
-Contoh Simple Spirit:
+Contoh:
 - Sebelum membeli HP 3 jutaan, ada beberapa pilihan baru yang perlu kalian pertimbangkan.
 - Jangan sampai salah beli, karena sekarang sudah ada HP dengan spesifikasi lebih menarik di kelas harganya.
 - Kalau sedang mencari HP gaming, beberapa pilihan terbaru ini layak masuk daftar pertimbangan.
@@ -160,7 +149,7 @@ Pola kalimat:
 - Kalau harga masih [harga terverifikasi], pilihan ini menarik untuk dipertimbangkan.
 - Jangan lewatkan kesempatan [penawaran yang benar-benar tersedia].
 
-Contoh Simple Spirit:
+Contoh:
 - Kalau sedang mencari charger fast charging, produk ini sedang menawarkan promo yang cukup menarik.
 - Harga HP ini sedang turun, dan sekarang selisihnya dengan kompetitor semakin menarik.
 - Kalau memang sudah membutuhkan kabel charger baru, ada baiknya cek penawaran yang sedang tersedia.
@@ -177,7 +166,7 @@ Pola kalimat:
 - [Masalah] bikin repot, padahal ada cara yang lebih praktis.
 - Kalau [masalah] sering terjadi, mungkin kalian butuh [solusi].
 
-Contoh Simple Spirit:
+Contoh:
 - Sering bingung mencari kabel charger yang awet? Perhatikan bahan kabelnya.
 - Pegal memegang HP saat menonton video? Ada aksesoris yang bisa membantu.
 - Baterai HP cepat panas saat mengisi daya? Mungkin masalahnya ada di charger.
@@ -216,34 +205,3 @@ Pilih hook utama sesuai jenis konten. Baris yang diawali tanda @ dibaca oleh hal
 @affiliate | Konten affiliate aksesoris HP | Question, Problem-Solution, Educative, Urgency
 
 ---
-
-### 5. Standar Kualitas Hook Simple Spirit
-
-Sebelum menggunakan hook, pastikan memenuhi kriteria berikut:
-
-- Mudah dipahami ketika hanya didengar sekali.
-- Tidak terlalu panjang: idealnya satu sampai dua kalimat pendek, sekitar 10 sampai 25 kata (kurang dari 5 detik).
-- Memiliki satu ide utama.
-- Relevan dengan kebutuhan pengguna HP.
-- Memiliki hubungan langsung dengan isi video.
-- Tidak mengandung klaim yang belum terbukti.
-- Tidak menggunakan clickbait yang mengecewakan audiens.
-- Terdengar seperti seseorang yang sedang berbagi informasi, bukan sedang membaca iklan.
-
-**Hindari gaya bahasa:**
-- "Kalian wajib banget punya HP ini!"
-- "HP ini paling gila sepanjang masa!"
-- "Dijamin kalian bakal menyesal!"
-- "HP ini menghancurkan semua kompetitornya!"
-
-Kecuali memang ada konteks dan bukti kuat yang mendukung klaim tersebut.
-
-### 6. Prinsip Akhir
-
-Simple Spirit bukan akun yang sekadar membuat orang tertarik melihat sebuah HP.
-
-Simple Spirit membantu audiens memahami teknologi, mengetahui kelebihan dan kekurangan produk, serta mendapatkan bahan pertimbangan sebelum membeli.
-
-Karena itu, setiap hook harus menjawab satu pertanyaan:
-
-**"Mengapa seseorang perlu berhenti scrolling dan mendengarkan informasi ini?"**
