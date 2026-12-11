@@ -6,7 +6,6 @@ Aturan pakai:
 - Jangan pernah menulis "keranjang kuning", "klik keranjang", atau menyebut lokasi tautan yang lain.
 - Jangan menambahkan batas waktu promo, stok terbatas, atau klaim harga termurah.
 - Letakkan ajakan ini di bagian paling akhir narasi, setelah kesimpulan. Jika ajakan follow juga dipakai, ajakan follow ditaruh SETELAH ajakan checkout.
-- Gunakan sapaan "kalian".
 
 ## Singkat dan sederhana
 - Link produknya bisa kalian cek di kiri bawah.
@@ -34,7 +33,7 @@ Aturan pakai:
 - Buat yang ingin membeli, saya sudah sediakan tautannya di kiri bawah.
 - Tertarik dengan produknya? Langsung cek tautan di kiri bawah.
 
-## Gaya khas Simple Spirit
+## Gaya lain
 - Produknya bisa kalian temukan melalui tautan di kiri bawah.
 - Untuk informasi dan pembelian produk, silakan cek link di kiri bawah.
 - Saya sudah sematkan link produk di kiri bawah agar lebih mudah kalian temukan.
