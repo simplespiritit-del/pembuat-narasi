@@ -14,7 +14,7 @@ Keluarkan dua bagian dengan penanda persis seperti ini:
 - (aset 3)
 
 ATURAN DAFTAR ASET
-- Satu aset per baris, diawali tanda "- ".
+- Bisa lebih dari Satu aset per baris, diawali tanda "- ".
 - Tulis spesifik dan bisa dicari: sebutkan nama produk, merek, atau jenis tampilan. Contoh: gambar Infinix GT 30 Pro, logo Oppo, grafik skor AnTuTu, screenshot pengaturan baterai, video rekaman gameplay.
 - Hanya sebut aset yang relevan dengan isi narasi. Jangan mengarang produk, angka, atau data yang tidak ada di materi.
 - Urutkan sesuai kemunculan di narasi. Tanpa duplikat, tanpa nomor scene, tanpa keterangan durasi.
