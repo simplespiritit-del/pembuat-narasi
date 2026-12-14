@@ -6,7 +6,7 @@ Narasi ditulis dari sudut pandang HP kedua (HP baru).
 STRUKTUR:
 
 1. Pembuka
-Satu kalimat hook dari sudut pandang HP 2. Ikuti panduan hook jika ada di prompt ini, jika tidak ada buat hook singkat dari perbedaan paling menonjol.
+Ikuti panduan hook jika ada di prompt ini, jika tidak ada buat hook singkat dari perbedaan paling menonjol.
 
 2. Poin yang mengalami UPGRADE
 Untuk setiap poin yang naik, sebutkan:
