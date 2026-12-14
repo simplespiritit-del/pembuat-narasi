@@ -36,4 +36,32 @@ STRUKTUR:
 
 Pilih jumlah poin dan panjang kalimat agar total narasi tetap muat 60 detik.
 
+
+contoh (hanya tiru strukurnya)
+"HP flagship seharga dua puluh lima juta ini punya performa ekstrem, tetapi ternyata masih memiliki beberapa kekurangan.
+
+Kelebihan dan kekurangan iQOO 16.
+
+Kelebihan iqoo 16
+
+Pertama, performanya mengandalkan Snapdragon 8 Elite Extreme Gen 6 dengan skor AnTuTu 4,6 juta poin, ditambah RAM 16 GB dan penyimpanan 512 GB, sehingga sangat cocok untuk menjalankan game berat dan multitasking.
+
+Kedua, layarnya menggunakan Samsung M16 LTPO AMOLED beresolusi 2K dengan refresh rate 165 Hertz, sehingga tampilan lebih tajam dan pergerakan terasa sangat mulus.
+
+Ketiga, baterainya berkapasitas 8.300 mAh dengan pengisian 100 watt, bahkan sudah mendukung wireless charging 40 watt dan bypass charging.
+
+Keempat, kamera utamanya 50 megapiksel dengan OIS, tersedia juga zoom optik tiga kali dan perekaman video 8K.
+
+kekurangan iqoo 16
+
+Harganya mencapai dua puluh lima juta rupiah, jauh dari identitas flagship killer.
+
+Performa maksimalnya juga membutuhkan bantuan kipas atau suhu dingin tambahan.
+
+Hasil foto bawaan masih terasa terlalu diproses, sedangkan video kamera depan 4K 60 FPS dinilai kurang stabil.
+
+Jadi, HP ini cocok untuk pencari performa ekstrem, tetapi harga dan kemampuan kameranya perlu menjadi pertimbangan.
+
+Follow Simple Spirit untuk perbandingan simple lainnya"
+
 Data HP diambil dari bagian MATERI di bawah.

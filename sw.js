@@ -1,6 +1,6 @@
 // Service worker: shell di-cache, file .txt memakai network-first
 // agar revisi prompt langsung terbaca, dan tetap jalan saat offline.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'narasi-' + VERSION;
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
@@ -8,7 +8,7 @@ const SHELL = [
   './aturan_narasi.txt', './hook.txt', './ajakan_check_out.txt', './ajakan_follow.txt',
   './contoh_narasi.txt', './aset_visual.txt', './instruksi_prioritas.txt', './modul.txt',
   './struktur.txt', './struktur_kelebihan_kekurangan.txt', './struktur_mengenalkan_hp.txt',
-  './struktur_rekomendasi.txt', './struktur_upgrade_hp.txt'
+  './struktur_rekomendasi.txt', './struktur_upgrade_hp.txt', './struktur_versus.txt'
 ];
 
 self.addEventListener('install', e => {

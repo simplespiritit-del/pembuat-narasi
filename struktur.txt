@@ -10,3 +10,4 @@ kelebihan_kekurangan | Kelebihan dan kekurangan HP | struktur_kelebihan_kekurang
 mengenalkan_hp | Pengenalan HP (kelebihan dulu, nama belakangan) | struktur_mengenalkan_hp.txt | tidak | tidak
 rekomendasi | Rekomendasi beberapa HP | struktur_rekomendasi.txt | tidak | tidak
 upgrade_hp | Upgrade HP (sudut pandang HP baru) | struktur_upgrade_hp.txt | tidak | tidak
+versus | Versus (perbandingan dua HP) | struktur_versus.txt | tidak | tidak

@@ -233,7 +233,8 @@
       <h1>Generator Prompt Narasi 60 Detik</h1>
       <p>
         Isi materi, pilih struktur narasi, jenis konten, dan ajakan, lalu salin
-        atau unduh prompt lengkapnya. Seluruh isi prompt dibaca dari file .txt di folder ini.
+        atau unduh prompt lengkapnya. Seluruh isi prompt dibaca dari file .txt
+        di folder ini.
       </p>
       <div class="row">
         <button type="button" id="pasang" hidden>Pasang aplikasi</button>
@@ -320,7 +321,7 @@
                 ></label
               >
               <label class="chk"
-                ><input type="checkbox" id="cContoh" checked /><span
+                ><input type="checkbox" id="cContoh" /><span
                   >Sertakan contoh narasi</span
                 ></label
               >
@@ -583,9 +584,7 @@
           );
         }
         if (useHook) out.push("=== PANDUAN HOOK ===\n" + hookText());
-        else
-          $("jenisHint").textContent =
-            "Panduan hook tidak dipakai.";
+        else $("jenisHint").textContent = "Panduan hook tidak dipakai.";
         if (ck) out.push("=== AJAKAN CHECKOUT ===\n" + S.checkout);
         if (fl) out.push("=== AJAKAN FOLLOW ===\n" + S.follow);
         const larangan = [];
