@@ -3,8 +3,6 @@ Buatkan narasi voice over video upgrade HP berdurasi 60 detik (sekitar 130-150 k
 SUDUT PANDANG:
 Narasi ditulis dari sudut pandang HP kedua (HP baru).
 
- data HP 1 (lama), data HP 2 (baru), dan persentase perbedaannya sudah siap. Pelajari data HP 2 terlebih dahulu, lalu susun narasi dengan struktur berikut.
-
 STRUKTUR:
 
 1. Pembuka
@@ -30,7 +28,7 @@ ATURAN:
 - Sebut nama HP di setiap penjelasan agar penonton tidak bingung mana yang lama dan mana yang baru.
 - Wajib menyebut persentase di setiap poin, bukan hanya performa.
 - Gunakan bahasa awam dan terjemahkan angka teknis menjadi manfaat nyata.
-- Hanya gunakan data dan persentase yang saya berikan. Jangan menghitung ulang atau menambah klaim sendiri.
+- Hanya gunakan data dan persentase yang diberikan. Jangan menghitung ulang atau menambah klaim sendiri.
 - Jika ada banyak poin, pilih yang paling berdampak agar muat 60 detik.
 - Keluarkan narasi saja, tanpa pembuka atau penjelasan tambahan.
 
