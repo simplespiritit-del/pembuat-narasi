@@ -1,7 +1,7 @@
 Buatkan narasi voice over video upgrade HP berdurasi 60 detik (sekitar 130-150 kata), format teks biasa tanpa penanda scene atau durasi.
 
 SUDUT PANDANG:
-Narasi ditulis dari sudut pandang HP kedua (HP baru), seolah HP baru itu yang berbicara kepada penonton memakai kata "aku". HP pertama disebut sebagai "pendahuluku" atau dengan nama aslinya. Gaya bicara santai dan percaya diri, tetapi tetap jujur saat ada bagian yang turun.
+Narasi ditulis dari sudut pandang HP kedua (HP baru)
 
 Saya sudah menyiapkan data HP 1 (lama), data HP 2 (baru), dan persentase perbedaannya. Pelajari data HP 2 terlebih dahulu, lalu susun narasi dengan struktur berikut.
 
