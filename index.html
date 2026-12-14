@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Make Narasi - Dashboard</title>
+    <meta name="theme-color" content="#0f766e" />
+    <style>
+      :root {
+        --bg: #eef1f4;
+        --card: #ffffff;
+        --ink: #14212b;
+        --mut: #5d6b78;
+        --bd: #c9d2db;
+        --ac: #0f766e;
+        --ok: #0f766e;
+        --err: #b42318;
+        --mono:
+          ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e151b;
+          --card: #151f28;
+          --ink: #e6edf3;
+          --mut: #93a1ae;
+          --bd: #2a3844;
+          --ac: #3fb8a8;
+          --ok: #3fb8a8;
+          --err: #ff8a7a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 20px 40px;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.55 var(--sans);
+      }
+      a {
+        color: var(--ac);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-family: var(--mono);
+        font-size: 1.5rem;
+        letter-spacing: -0.01em;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-top: 12px;
+      }
+      .sub {
+        color: var(--mut);
+        margin: -6px 0 20px;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      a.menu {
+        position: relative;
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 2px;
+        padding: 18px;
+        color: inherit;
+        text-decoration: none;
+      }
+      a.menu:hover,
+      a.menu:focus-visible {
+        border-color: var(--ac);
+        text-decoration: none;
+        outline: none;
+      }
+      a.menu small {
+        display: block;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--mut);
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+      }
+      a.menu strong {
+        display: block;
+        font-family: var(--mono);
+        font-size: 15px;
+        margin-bottom: 8px;
+        color: var(--ac);
+      }
+      a.menu span {
+        color: var(--mut);
+        line-height: 1.55;
+      }
+      .st {
+        margin-top: 20px;
+        color: var(--mut);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .st.ok {
+        color: var(--ok);
+      }
+      .st.err {
+        color: var(--err);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Make Narasi</h1>
+      <p class="sub">Pilih menu yang ingin dibuka.</p>
+
+      <div class="grid">
+        <a class="menu" href="video-to-text.html">
+          <small>MENU 01</small>
+          <strong>Video ke teks</strong>
+          <span
+            >Upload video, suaranya diubah jadi teks langsung di browser tanpa
+            dikirim ke server.</span
+          >
+        </a>
+        <a class="menu" href="make-narasi.html">
+          <small>MENU 02</small>
+          <strong>Generator prompt narasi</strong>
+          <span
+            >Isi materi, pilih jenis konten dan ajakan, lalu salin atau unduh
+            prompt narasi 60 detik.</span
+          >
+        </a>
+        <a class="menu" href="data-laravel.html">
+          <small>MENU 03</small>
+          <strong>Data Laravel</strong>
+          <span>Buka halaman data Laravel.</span>
+        </a>
+      </div>
+
+      <p class="st" id="st" hidden></p>
+    </main>
+
+    <script>
+      // Generator prompt membaca file .txt lewat fetch, jadi butuh server lokal.
+      if (location.protocol === "file:") {
+        const st = document.getElementById("st");
+        st.hidden = false;
+        st.className = "st err";
+        st.textContent =
+          "Dibuka lewat file://. Generator prompt butuh server lokal, misalnya http://localhost/make-narasi/";
+      }
+    </script>
+  </body>
+</html>

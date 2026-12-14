@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perbandingan HP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --fg: #212529;
+        --box: #f1f3f5;
+        --line: #ced4da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #16181b;
+          --fg: #e9ecef;
+          --box: #222529;
+          --line: #495057;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        max-width: 960px;
+        margin: auto;
+        padding: 20px;
+      }
+      h1,
+      h2 {
+        text-align: center;
+      }
+      .pick {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+      input,
+      textarea,
+      button {
+        font: inherit;
+        color: var(--fg);
+        background: var(--box);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px 10px;
+        box-sizing: border-box;
+      }
+      input {
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+      }
+      button {
+        cursor: pointer;
+      }
+      textarea {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      #status {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      #visual {
+        display: none;
+        background: #000;
+        color: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 24px;
+        font-family: "Russo One", sans-serif;
+      }
+      .bar {
+        display: flex;
+        height: 24px;
+        border-radius: 50px;
+        overflow: hidden;
+        background: #333;
+        margin-bottom: 10px;
+      }
+      .bar div {
+        display: flex;
+        align-items: center;
+        min-width: 40px;
+        padding: 0 12px;
+        font-size: 0.8rem;
+      }
+      .a {
+        background: #0047ff;
+      }
+      .b {
+        background: #ff2d2d;
+        justify-content: flex-end;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 80px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 24px;
+        font:
+          500 0.85rem/1.4 system-ui,
+          sans-serif;
+        color: #ccc;
+        overflow-wrap: anywhere;
+      }
+      .row > div:first-child {
+        text-align: right;
+      }
+      .icon {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #fff;
+      }
+      .icon img {
+        width: 28px;
+        filter: grayscale(1) brightness(2);
+      }
+      .row.teks > div {
+        white-space: pre-line;
+        align-self: start;
+      }
+      .total {
+        color: #ffd700;
+        text-align: center;
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Perbandingan HP</h1>
+      <div class="pick">
+        <input
+          id="hp1"
+          list="hpList"
+          placeholder="Cari Device 1..."
+          aria-label="HP 1"
+          autocomplete="off"
+          disabled
+        />
+        <strong>VS</strong>
+        <input
+          id="hp2"
+          list="hpList"
+          placeholder="Cari Device 2..."
+          aria-label="HP 2"
+          autocomplete="off"
+          disabled
+        />
+      </div>
+      <datalist id="hpList"></datalist>
+      <p id="status" role="status">Memuat data dari Google Sheets...</p>
+
+      <section id="visual">
+        <h2>Visual Comparison</h2>
+        <div id="chart"></div>
+      </section>
+
+      <p>
+        <label for="prompt"><strong>AI Prompt Generator:</strong></label>
+      </p>
+      <textarea
+        id="prompt"
+        rows="18"
+        placeholder="Pilih kedua HP untuk melihat prompt dan grafik perbandingan..."
+      ></textarea>
+      <p>
+        <button id="copy" type="button">Copy</button>
+        <button id="reload" type="button">Muat ulang data</button>
+      </p>
+    </main>
+
+    <script>
+      const SHEET_ID = "179lVPxDattaRUXV2PpfDkn9dalzB80NTG7OC4vz6fmo";
+      const GID = "0";
+      const URLS = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${GID}`,
+      ];
+      const $ = (id) => document.getElementById(id);
+      let data = [];
+
+      // ---------- Memuat data ----------
+      function parseCSV(text) {
+        const rows = [[]];
+        let cell = "",
+          quoted = false;
+        text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (quoted) {
+            if (c === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (c === '"') quoted = false;
+            else cell += c;
+          } else if (c === '"') quoted = true;
+          else if (c === ",") {
+            rows.at(-1).push(cell);
+            cell = "";
+          } else if (c === "\n") {
+            rows.at(-1).push(cell);
+            cell = "";
+            rows.push([]);
+          } else cell += c;
+        }
+        rows.at(-1).push(cell);
+        const head = rows.shift().map((h) => h.trim());
+        return rows
+          .map((r) =>
+            Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])),
+          )
+          .filter((r) => r["Nama Smartphone"]);
+      }
+
+      function use(text) {
+        const rows = parseCSV(text);
+        if (!rows.length || !("Skor AnTuTu" in rows[0]))
+          throw new Error("Kolom tidak sesuai");
+        data = rows;
+        $("hpList").replaceChildren(
+          ...data.map((r) => new Option("", r["Nama Smartphone"])),
+        );
+        $("hp1").disabled = $("hp2").disabled = false;
+        $("status").textContent = `${data.length} smartphone dimuat.`;
+        update();
+      }
+
+      // Cadangan tanpa fetch: data diambil lewat tag <script>, bisa dipakai dari file lokal
+      function loadScript() {
+        return new Promise((resolve, reject) => {
+          const tag = document.createElement("script");
+          const timer = setTimeout(
+            () => done(reject, new Error("Waktu habis")),
+            20000,
+          );
+          function done(fn, value) {
+            clearTimeout(timer);
+            tag.remove();
+            fn(value);
+          }
+          window.terimaSheet = (res) =>
+            res.status === "error"
+              ? done(reject, new Error("Akses ditolak"))
+              : done(resolve, res.table);
+          tag.onerror = () => done(reject, new Error("Tidak bisa terhubung"));
+          tag.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&headers=1&tqx=responseHandler:terimaSheet&t=${Date.now()}`;
+          document.head.append(tag);
+        });
+      }
+
+      function tableToCSV(table) {
+        const head = table.cols.map((c) => c.label);
+        // Google mengosongkan teks/angka campuran di satu kolom; resolusi video dipulihkan dari skornya
+        const video = { 60: "1080", 80: "2K", 90: "4K", 100: "8K" };
+        const rows = table.rows.map((r) => {
+          const o = head.map((h, i) => String(r.c[i]?.v ?? ""));
+          const i = head.indexOf("Rekaman Video");
+          if (i >= 0 && !o[i])
+            o[i] = video[o[head.indexOf("Skor Rekaman Video")]] || "";
+          return o;
+        });
+        return [head, ...rows]
+          .map((r) => r.map((v) => `"${v.replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+      }
+
+      async function load() {
+        $("status").textContent = "Memuat data dari Google Sheets...";
+        // Dari file lokal (origin "null") fetch pasti diblokir CORS, jadi langsung pakai cara <script>
+        for (const url of location.protocol === "file:" ? [] : URLS) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(res.status);
+            use(await res.text());
+            return;
+          } catch (e) {
+            console.warn(url, e);
+          }
+        }
+        try {
+          use(tableToCSV(await loadScript()));
+        } catch (e) {
+          $("status").textContent =
+            `Gagal memuat (${e.message}). Periksa internet lalu klik "Muat ulang data".`;
+        }
+      }
+
+      // ---------- Hitung skor (bobot sama dengan SmartphonePromptService) ----------
+      const num = (v) => {
+        let t = String(v ?? "").trim();
+        if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");
+        return Number(t.replace(",", ".")) || 0;
+      };
+      const rp = (v) =>
+        v === "" || v == null ? "-" : num(v).toLocaleString("id-ID");
+      const txt = (v) => (v === "" || v == null ? "-" : v);
+      const round = (n) => Math.round(n + 1e-9);
+      const LABELS = {
+        chipset: "Chipset",
+        memory: "Memory (RAM & Storage)",
+        camera: "Camera",
+        display: "Layar",
+        battery: "Baterai",
+        fitur: "Fitur Tambahan",
+        antutu: "Antutu",
+        harga: "Harga",
+      };
+      const BOBOT = {
+        antutu: 0.3125,
+        camera: 0.1875,
+        display: 0.1875,
+        battery: 0.125,
+        memory: 0.125,
+        fitur: 0.0625,
+      };
+
+      function calculate(s) {
+        const it = (label, raw, col, weight) => ({
+          label,
+          raw,
+          score: num(s[col]),
+          weight,
+        });
+        const unit = (col, u) => `${txt(s[col])} ${u}`;
+        const yes = (col) => /^(ya|ada|1)$/i.test(s[col] || "");
+        const items = {
+          chipset: [
+            it(
+              "Antutu",
+              `${txt(s["Chipset"])} / Antutu ${rp(s["AnTuTu"])}`,
+              "Skor AnTuTu",
+              1,
+            ),
+          ],
+          memory: [
+            it("Ukuran RAM", unit("RAM", "GB"), "Skor RAM", 0.25),
+            it("Jenis RAM", txt(s["Tipe RAM"]), "Skor Tipe RAM", 0.25),
+            it("Ukuran Storage", unit("Storage", "GB"), "Skor Storage", 0.25),
+            it(
+              "Jenis Storage",
+              txt(s["Tipe Storage"]),
+              "Skor Tipe Storage",
+              0.25,
+            ),
+          ],
+          camera: [
+            it("Sensor Kamera", txt(s["Sensor"]), "Skor Sensor", 0.45),
+            it("Stabilizer", txt(s["Stabilisasi"]), "Skor Stabilisasi", 0.2),
+            it(
+              "Kamera Utama",
+              unit("Kamera Utama (MP)", "MP"),
+              "Skor Kamera Utama",
+              0.1,
+            ),
+            it("Zoom", txt(s["Zoom"]), "Skor Zoom", 0.1),
+            it(
+              "Perekaman Video",
+              txt(s["Rekaman Video"]),
+              "Skor Rekaman Video",
+              0.05,
+            ),
+            it(
+              "Kamera Depan",
+              unit("Kamera Depan (MP)", "MP"),
+              "Skor Kamera Depan",
+              0.05,
+            ),
+            it(
+              "Kamera Sekunder",
+              unit("Kamera Kedua (MP)", "MP"),
+              "Skor Kamera Kedua",
+              0.05,
+            ),
+          ],
+          display: [
+            it("Panel Layar", txt(s["Tipe Layar"]), "Skor Tipe Layar", 0.4),
+            it(
+              "Refresh Rate",
+              unit("Refresh Rate", "Hz"),
+              "Skor Refresh Rate",
+              0.3,
+            ),
+            it(
+              "Kecerahan",
+              unit("Kecerahan (Nits)", "Nits"),
+              "Skor Kecerahan",
+              0.2,
+            ),
+            it(
+              "Proteksi Layar",
+              txt(s["Pelindung Layar"]),
+              "Skor Pelindung Layar",
+              0.1,
+            ),
+          ],
+          battery: [
+            it(
+              "Kapasitas Baterai",
+              unit("Baterai", "mAh"),
+              "Skor Baterai",
+              0.4,
+            ),
+            it(
+              "Charger Kabel",
+              unit("Cable Charger (W)", "W"),
+              "Skor Cable Charger",
+              0.4,
+            ),
+            it(
+              "Wireless Charger",
+              unit("Wireless Charger (W)", "W"),
+              "Skor Wireless Charger",
+              0.1,
+            ),
+            it(
+              "Bypass Charging",
+              yes("Bypass Charging") ? "Ya" : "Tidak",
+              "Skor Bypass Charging",
+              0.1,
+            ),
+          ],
+          fitur: [
+            it(
+              "Fitur Unik",
+              `${txt(s["Fitur Tambahan"])} | Keunikan: ${txt(s["Keunikan"])}`,
+              "Skor Nilai Fitur",
+              0.7,
+            ),
+            it("Tahun Rilis", "-", "Skor Tahun", 0.1),
+            it("IP Rating", txt(s["IP Rating"]), "Skor IP Rating", 0.1),
+            it("OS", txt(s["OS"]), "Skor OS", 0.05),
+            it("NFC", yes("NFC") ? "Ada" : "Tidak Ada", "Skor NFC", 0.05),
+          ],
+          antutu: [it("Antutu", rp(s["AnTuTu"]), "Skor AnTuTu", 1)],
+          harga: [it("Harga", `Rp ${rp(s["Harga"])}`, "Skor Harga", 1)],
+        };
+        const score = {};
+        for (const k in items)
+          score[k] = round(
+            items[k].reduce((t, i) => t + i.score * i.weight, 0),
+          );
+        const overall = round(
+          Object.entries(BOBOT).reduce((t, [k, w]) => t + score[k] * w, 0),
+        );
+        return { s, name: s["Nama Smartphone"], items, score, overall };
+      }
+
+      // ---------- Teks AI prompt ----------
+      function describe(c) {
+        const out = [c.name.toUpperCase(), "", "SKOR DETAIL PER KOMPONEN"];
+        for (const k of [
+          "chipset",
+          "memory",
+          "camera",
+          "display",
+          "battery",
+          "fitur",
+        ]) {
+          out.push(
+            LABELS[k],
+            ...c.items[k].map(
+              (i) =>
+                `- ${i.label}: ${i.raw} | skor ${String(i.score).replace(".", ",")}`,
+            ),
+            `Skor ${LABELS[k]}: ${c.score[k]}`,
+            "",
+          );
+        }
+        for (const k of ["Keunikan", "Kelebihan", "Kekurangan"])
+          out.push(`${k}:`, txt(c.s[k]), "");
+        out.push(
+          "SKOR PER KATEGORI",
+          ...Object.keys(LABELS).map((k) => `- ${LABELS[k]}: ${c.score[k]}`),
+          `- Nilai Keseluruhan: ${c.overall}`,
+        );
+        return out.join("\n");
+      }
+
+      const pct = (hi, lo) =>
+        lo > 0
+          ? (((hi - lo) / lo) * 100).toLocaleString("id-ID", {
+              minimumFractionDigits: 1,
+              maximumFractionDigits: 1,
+            }) + "%"
+          : "tidak terhingga (skor pembanding 0)";
+
+      function line(label, x, y, a, b, unit = "poin") {
+        const f = (n) => (unit ? n : n.toLocaleString("id-ID"));
+        if (x === y)
+          return `- ${label}: seri (${a} ${f(x)} vs ${b} ${f(y)}), selisih 0%`;
+        return `- ${label}: ${x > y ? a : b} unggul ${pct(Math.max(x, y), Math.min(x, y))} (${a} ${f(x)} vs ${b} ${f(y)}, selisih ${f(Math.abs(x - y))}${unit ? " " + unit : ""})`;
+      }
+
+      function compare(p, q) {
+        const a = p.name,
+          b = q.name,
+          winA = [],
+          winB = [],
+          seri = [];
+        const out = [
+          `PERBANDINGAN ${a.toUpperCase()} VS ${b.toUpperCase()}`,
+          "Selisih persen = (skor tertinggi - skor terendah) / skor terendah x 100.",
+          "",
+        ];
+        for (const [k, label] of Object.entries(LABELS)) {
+          // Chipset & Antutu dibandingkan dari skor asli AnTuTu, bukan skor poin
+          const bench = k === "chipset" || k === "antutu";
+          const x = bench ? num(p.s["AnTuTu"]) : p.score[k],
+            y = bench ? num(q.s["AnTuTu"]) : q.score[k];
+          let l = line(label, x, y, a, b, bench ? "" : "poin");
+          if (k === "harga")
+            l += ` [Harga: Rp ${rp(p.s["Harga"])} vs Rp ${rp(q.s["Harga"])}]`;
+          out.push(l);
+          (x > y ? winA : y > x ? winB : seri).push(label);
+        }
+        const win = (n, w) =>
+          `- ${n} menang di ${w.length} kategori${w.length ? ` (${w.join(", ")})` : ""}`;
+        out.push(
+          "",
+          "TOTAL",
+          line("Nilai Keseluruhan", p.overall, q.overall, a, b),
+          win(a, winA),
+          win(b, winB),
+        );
+        if (seri.length)
+          out.push(`- Seri di ${seri.length} kategori (${seri.join(", ")})`);
+        const [w, l] = p.overall > q.overall ? [p, q] : [q, p];
+        out.push(
+          "",
+          p.overall === q.overall
+            ? `KESIMPULAN: ${a} dan ${b} imbang dengan nilai keseluruhan sama-sama ${p.overall}.`
+            : `KESIMPULAN: ${w.name} lebih unggul dari ${l.name} secara keseluruhan dengan selisih ${pct(w.overall, l.overall)} (nilai ${w.overall} vs ${l.overall}).`,
+        );
+        return out.join("\n");
+      }
+
+      // ---------- Tampilan grafik ----------
+      const ICONS = {
+        chipset: "Chipset",
+        memory: "Memory",
+        camera: "Camera",
+        display: "Layar",
+        battery: "Batrai",
+        fitur: "Fitur_tambahan",
+        antutu: "Antutu",
+        harga: "harga",
+      };
+      const esc = (v) =>
+        String(v).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const bar = (x, y) =>
+        `<div class="bar"><div class="a" style="flex-grow:${x || 1}">${x}</div><div class="b" style="flex-grow:${y || 1}">${y}</div></div>`;
+
+      function summary(s, k) {
+        const v = (c) => txt(s[c]);
+        return {
+          chipset: v("Chipset"),
+          memory: `${v("RAM")}GB ${v("Tipe RAM")} / ${v("Storage")}GB ${v("Tipe Storage")}`,
+          camera: `Utama: ${v("Kamera Utama (MP)")} MP (${v("Sensor")}, ${v("Stabilisasi")}, Zoom: ${v("Zoom")}) | Depan: ${v("Kamera Depan (MP)")} MP | Video: ${v("Rekaman Video")}`,
+          display: `${v("Tipe Layar")} | ${v("Refresh Rate")}Hz | ${v("Kecerahan (Nits)")} nits | ${v("Pelindung Layar")}`,
+          battery: `${v("Baterai")} mAh | ${v("Cable Charger (W)")}W | WL: ${v("Wireless Charger (W)")}W | Bypass: ${v("Bypass Charging")}`,
+          fitur: `OS: ${v("OS")} | NFC: ${v("NFC")} | IP: ${v("IP Rating")} | ${v("Fitur Tambahan")}`,
+          antutu: `Score: ${rp(s["AnTuTu"])}`,
+          harga: `Rp ${rp(s["Harga"])}`,
+        }[k];
+      }
+
+      function draw(p, q) {
+        $("chart").innerHTML =
+          Object.keys(LABELS)
+            .map(
+              (k) =>
+                `${bar(p.score[k], q.score[k])}<div class="row"><div>${esc(summary(p.s, k))}</div>
+     <div class="icon"><img src="icon/${ICONS[k]}.png" alt="${LABELS[k]}" onerror="this.replaceWith(this.alt)"></div>
+     <div>${esc(summary(q.s, k))}</div></div>`,
+            )
+            .join("") +
+          `<h3 class="total">TOTAL SCORE</h3>${bar(p.overall, q.overall)}` +
+          ["Keunikan", "Kelebihan", "Kekurangan"]
+            .map(
+              (k) =>
+                `<div class="row teks"><div>${esc(txt(p.s[k]))}</div><div class="icon">${k}</div><div>${esc(txt(q.s[k]))}</div></div>`,
+            )
+            .join("");
+      }
+
+      function update() {
+        const find = (id) =>
+          data.find(
+            (r) =>
+              r["Nama Smartphone"].toLowerCase() ===
+              $(id).value.trim().toLowerCase(),
+          );
+        const a = find("hp1"),
+          b = find("hp2");
+        $("visual").style.display = a && b ? "block" : "none";
+        if (!a || !b) {
+          $("prompt").value = [
+            !a && "Menunggu HP 1...",
+            !b && "Menunggu HP 2...",
+          ]
+            .filter(Boolean)
+            .join("\n");
+          return;
+        }
+        const p = calculate(a),
+          q = calculate(b);
+        draw(p, q);
+        $("prompt").value = [
+          "Saya memiliki data 2 Hp Sebagai berikut",
+          describe(p),
+          describe(q),
+          compare(p, q),
+        ].join("\n\n");
+      }
+
+      $("hp1").oninput = $("hp2").oninput = update;
+      $("reload").onclick = load;
+      $("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText($("prompt").value);
+        } catch (e) {
+          $("prompt").select();
+          document.execCommand("copy");
+        }
+        $("copy").textContent = "Tersalin";
+        setTimeout(() => ($("copy").textContent = "Copy"), 1500);
+      };
+      load();
+    </script>
+  </body>
+</html>

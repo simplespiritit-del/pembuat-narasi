@@ -1,0 +1,22 @@
+Buatkan narasi voice over video 60 detik dengan format teks biasa, tanpa penanda scene atau durasi.
+
+STRUKTUR NARASI (ikuti urutan ini):
+
+1. Judul
+Awali dengan: "Rekomendasi [kategori/tema]". Contoh: "Rekomendasi HP 3 jutaan untuk gaming."
+
+2. Isi: bahas tiap HP secara berurutan
+Gunakan pola "Pertama...", "Kedua...", "Ketiga..." dan seterusnya. Untuk setiap HP, sebutkan:
+- Nama HP
+- Data atau fakta utama dari data yang saya berikan atau Kelebihan atau keunikannya
+- Dampaknya ke pengguna sehari-hari atau pendapat
+- sebutkan kekurangan jika di perlukan ( tidak wajib) 
+
+3. Kesimpulan
+Satu sampai dua kalimat: HP ini cocok untuk siapa.
+
+4. Penutup
+Akhiri persis dengan: "Follow Simple Spirit untuk rekomendasi simple selanjutnya."
+
+
+Data HP diambil dari bagian MATERI di bawah.

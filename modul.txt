@@ -1,0 +1,8 @@
+# DAFTAR FILE TAMBAHAN (opsional)
+# Setiap baris aktif membuat satu kotak centang di halaman index.
+# Format:  nama_file.txt | Label yang tampil
+# Baris diawali tanda # diabaikan. Hapus tanda # untuk mengaktifkan, setelah file-nya dibuat di folder yang sama.
+#
+# rekomendasi.txt | Panduan konten rekomendasi HP
+# perbandingan.txt | Panduan konten perbandingan HP
+# produk.txt | Data produk

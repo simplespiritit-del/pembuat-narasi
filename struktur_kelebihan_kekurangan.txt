@@ -1,0 +1,35 @@
+Buatkan narasi video 60 detik.
+
+
+STRUKTUR:
+
+1. Judul: "Kelebihan dan kekurangan [nama HP]."
+
+
+2. Kelebihan [nama HP]
+
+   Pilih 4 sampai 6 kelebihan paling kuat dari data. Urutkan dari yang paling menarik. Tiap poin berisi:
+
+   - data HP (angka/spesifikasi)
+
+   - arti untuk pengguna: kesan atau penjelasan awam, misalnya "artinya lancar untuk game berat" atau "cukup untuk dua hari pemakaian"
+
+
+3. Kekurangan [nama HP]
+
+   Pilih 3 sampai 4 kekurangan yang jujur dan nyata dari data. Tiap poin berisi:
+
+   - data atau fakta kekurangannya
+
+   - dampaknya ke pengguna, dengan bahasa awam
+
+
+4. Kesimpulan
+
+   Satu sampai dua kalimat: HP ini cocok untuk siapa dan kekurangan utamanya apa.
+
+
+5. Penutup: "Follow Simple Spirit untuk info simple selanjutnya."
+
+
+Data HP diambil dari bagian MATERI di bawah.

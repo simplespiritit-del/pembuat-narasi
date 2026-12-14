@@ -1,0 +1,12 @@
+# DAFTAR STRUKTUR NARASI (opsional)
+# Setiap baris aktif menjadi satu pilihan di dropdown "Struktur narasi" pada halaman generator.
+# Format:  kunci | Label yang tampil | nama_file.txt | pakai_hook | pakai_contoh
+#   pakai_hook   : ya / tidak. "tidak" = panduan hook umum tidak dimasukkan (struktur sudah punya pembuka sendiri).
+#   pakai_contoh : ya / tidak. "ya" = contoh narasi dimasukkan (hanya cocok jika formatnya mirip contoh_narasi.txt).
+# Baris diawali tanda # diabaikan. Untuk struktur baru: buat file .txt-nya di folder yang sama, lalu tambahkan satu baris di sini.
+# Tidak perlu mengubah kode. Setelah revisi, tekan "Muat ulang file .txt" di halaman generator.
+#
+kelebihan_kekurangan | Kelebihan dan kekurangan HP | struktur_kelebihan_kekurangan.txt | tidak | ya
+mengenalkan_hp | Pengenalan HP (kelebihan dulu, nama belakangan) | struktur_mengenalkan_hp.txt | tidak | tidak
+rekomendasi | Rekomendasi beberapa HP | struktur_rekomendasi.txt | tidak | tidak
+upgrade_hp | Upgrade HP (sudut pandang HP baru) | struktur_upgrade_hp.txt | tidak | tidak
