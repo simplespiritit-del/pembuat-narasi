@@ -1,7 +1,9 @@
-Pelajari narasi saya. 
-buatkan 5 opsi hook untuk narasi saya. 
-contoh atau data hook sebagai berikut:
-
+PANDUAN HOOK
+Gunakan panduan ini untuk membuat kalimat pembuka narasi.
+- Pilih SATU jenis hook yang paling cocok dengan materi, lalu tulis satu hook saja. Jangan menampilkan opsi atau nama jenis hook.
+- Contoh di bawah hanya menunjukkan pola. Jangan menyalin fakta atau angkanya.
+- Tulis angka dan satuan sesuai aturan narasi (mudah dibaca mesin suara).
+- Jika struktur narasi punya aturan khusus untuk pembuka, aturan struktur yang diutamakan.
 
 #### A. Question Hook (Hook Pertanyaan)
 

@@ -1,9 +1,10 @@
-Buatkan narasi voice over video pengenalan HP berdurasi 60 detik (sekitar 130-150 kata), format teks biasa tanpa penanda scene atau durasi.
+Buatkan narasi voice over video pengenalan HP berdurasi 60 detik, format teks biasa tanpa penanda scene atau durasi.
 
 STRUKTUR:
 
 1. Hook: poin keunggulan tanpa menyebut nama HP
 Buka dengan 3-4 poin keunggulan utama HP secara singkat dalam satu rangkaian (contoh: "Layar 120Hz, baterai 6000mAh, kamera 200MP, harganya di bawah 3 juta."). Dilarang menyebut nama HP, merek, atau seri di bagian ini, agar penonton penasaran.
+Jika ada panduan hook, gaya kalimat pembuka boleh mengikuti panduan tersebut, tetapi tetap memuat poin keunggulan dan tanpa nama HP.
 
 2. Pengungkapan nama HP
 Setelah poin-poin tadi, ungkap nama HP-nya dalam satu kalimat pendek (contoh: "Itu semua ada di [nama HP]."). 
@@ -17,8 +18,7 @@ Bahas poin keunggulan tadi satu per satu, sesuai urutan yang sudah disebut di ho
 4. Kesimpulan
 Satu sampai dua kalimat: HP ini cocok untuk siapa.
 
-5. Penutup
-Akhiri persis dengan: "Follow Simple Spirit untuk info simple selanjutnya."
+5. Penutup: ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk info simple selanjutnya."
 
 ATURAN:
 - Nama HP, merek, dan seri hanya boleh muncul setelah poin-poin di hook selesai disebut.
@@ -27,7 +27,6 @@ ATURAN:
 - Gunakan bahasa awam, singkat, mudah dicerna. Terjemahkan angka teknis menjadi manfaat nyata.
 - Hanya gunakan data yang saya berikan. Jangan menambah klaim atau angka sendiri.
 - Bagi jatah kata kira-kira: hook dan pengungkapan 15%, pembahasan 70%, kesimpulan dan penutup 15%.
-- Keluarkan narasi saja, tanpa pembuka atau penjelasan tambahan.
 
 DATA:
 Data HP diambil dari bagian MATERI di bawah.

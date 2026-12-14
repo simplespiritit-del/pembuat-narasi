@@ -2,8 +2,8 @@ Buatkan narasi voice over video 60 detik dengan format teks biasa, tanpa penanda
 
 STRUKTUR NARASI (ikuti urutan ini):
 
-1. Judul
-Awali dengan: "Rekomendasi [kategori/tema]". Contoh: "Rekomendasi HP 3 jutaan untuk gaming."
+1. Pembuka
+Jika ada panduan hook, buka dengan satu kalimat hook, lalu sebutkan judul. Jika tidak ada, langsung awali dengan judul: "Rekomendasi [kategori/tema]". Contoh: "Rekomendasi HP 3 jutaan untuk gaming."
 
 2. Isi: bahas tiap HP secara berurutan
 Gunakan pola "Pertama...", "Kedua...", "Ketiga..." dan seterusnya. Untuk setiap HP, sebutkan:
@@ -15,8 +15,7 @@ Gunakan pola "Pertama...", "Kedua...", "Ketiga..." dan seterusnya. Untuk setiap 
 3. Kesimpulan
 Satu sampai dua kalimat: HP ini cocok untuk siapa.
 
-4. Penutup
-Akhiri persis dengan: "Follow Simple Spirit untuk rekomendasi simple selanjutnya."
+4. Penutup: ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk rekomendasi simple selanjutnya."
 
 
 Data HP diambil dari bagian MATERI di bawah.

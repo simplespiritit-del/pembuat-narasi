@@ -3,7 +3,9 @@ Buatkan narasi video 60 detik.
 
 STRUKTUR:
 
-1. Judul: "Kelebihan dan kekurangan [nama HP]."
+1. Pembuka
+   - Jika ada panduan hook: satu kalimat hook, lalu kalimat "Kelebihan dan kekurangan [nama HP]."
+   - Jika tidak ada: langsung "Kelebihan dan kekurangan [nama HP]."
 
 
 2. Kelebihan [nama HP]
@@ -29,7 +31,9 @@ STRUKTUR:
    Satu sampai dua kalimat: HP ini cocok untuk siapa dan kekurangan utamanya apa.
 
 
-5. Penutup: "Follow Simple Spirit untuk info simple selanjutnya."
+5. Penutup: ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk info simple selanjutnya."
 
+
+Pilih jumlah poin dan panjang kalimat agar total narasi tetap muat 60 detik.
 
 Data HP diambil dari bagian MATERI di bawah.

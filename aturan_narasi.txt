@@ -10,8 +10,9 @@ GAYA BAHASA
 
 
 STRUKTUR 60 DETIK
-Total sekitar 150 sampai 2000 kata (kecepatan bicara sekitar 2,5 sampai 3 kata per detik).
-1. Hook :  ikuti panduan hook di bawah, satu ide utama.
+Jika ada bagian struktur narasi khusus di prompt ini, urutan isinya mengikuti struktur tersebut. Urutan di bawah dipakai jika tidak ada struktur khusus.
+Total sekitar 150 sampai 180 kata (kecepatan bicara sekitar 2,5 sampai 3 kata per detik).
+1. Hook: satu ide utama. Ikuti panduan hook jika ada di prompt ini, jika tidak ada buat pembuka singkat yang sesuai materi.
 2. Isi (5 sampai 45 detik, sekitar 95 sampai 110 kata): jelaskan inti materi secara runtut, masalah lalu penjelasan atau solusi, lalu fitur atau fakta pendukung.
 3. Kesimpulan (45 sampai 52 detik, sekitar 20 sampai 25 kata): rangkum untuk siapa informasi atau produk ini cocok, dan bahan pertimbangan yang perlu diingat.
 4. Ajakan (52 sampai 60 detik): hanya jika ada bagian ajakan di bawah. Jika tidak ada, akhiri dengan kesimpulan.
