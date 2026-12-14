@@ -1,16 +1,16 @@
-Buatkan narasi voice over video upgrade HP berdurasi 60 detik (130–150 kata), format teks biasa tanpa penanda scene atau durasi.
+Buatkan narasi voice over video upgrade HP berdurasi sekitar 60–75 detik (160–190 kata), format teks biasa tanpa judul, penanda scene, atau durasi.
 
 SUDUT PANDANG:
-- Narasi diceritakan dari sudut pandang HP 2 (HP baru), seolah HP 2 sedang memperkenalkan dirinya sendiri.
-- DILARANG memakai kata ganti orang pertama: "saya", "aku", "gua", "gue", "kami", termasuk akhiran "-ku".
-- HP 2 selalu menyebut dirinya dengan nama HP-nya, dan menyebut HP 1 dengan nama HP-nya.
-- Contoh SALAH: "Kameraku naik 20 persen dibanding pendahuluku."
-- Contoh BENAR: "Kamera [nama HP 2] naik 20 persen dibanding [nama HP 1], jadi foto malam lebih jelas."
+- Narasi dibawakan oleh narator yang membandingkan HP 1 (HP lama) dengan HP 2 (HP baru).
+- Penonton disapa dengan "kamu".
+- "Menurut saya" hanya dipakai di bagian opini penutup.
+- Selalu sebut nama HP agar jelas mana yang lama dan mana yang baru.
 
-STRUKTUR:
+STRUKTUR (satu paragraf per bagian, urut):
 
 1. Pembuka
-Ikuti panduan hook jika ada di prompt ini. Jika tidak ada, buat hook singkat dari perbedaan paling menonjol.
+Ikuti panduan hook jika ada di prompt ini. Jika tidak ada, gunakan pola:
+"Seberapa besar peningkatan yang kamu dapat kalau upgrade dari [HP 1] ke [HP 2]? Apakah peningkatannya sebanding dengan harganya?"
 
 2. Poin yang UPGRADE
 Untuk setiap poin, sebutkan:
@@ -22,18 +22,15 @@ Untuk setiap poin, sebutkan:
 Sebutkan nama poin, persentase penurunan, dan efeknya, dengan jujur dan netral. Jika tidak ada downgrade, lewati bagian ini.
 
 4. Kesimpulan
-Sampaikan persentase upgrade keseluruhan sesuai data. Lalu beri satu saran (upgrade ini layak untuk siapa) atau satu pertanyaan spesifik yang memancing komentar.
-
-5. Penutup
-Ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk info simple selanjutnya."
+Sampaikan persentase upgrade keseluruhan sesuai data. Lalu beri satu saran (upgrade ini layak untuk siapa) atau satu pertanyaan spesifik yang memancing komentar..
 
 ATURAN:
-- Sebut nama HP di setiap penjelasan agar penonton tidak bingung mana yang lama dan mana yang baru.
-- Sebut persentase di setiap poin yang punya persentase di materi. Jika tidak ada, sebutkan poinnya tanpa persentase.
-- Gunakan bahasa awam dan terjemahkan angka teknis menjadi manfaat nyata.
-- Hanya gunakan data dan persentase dari MATERI. Jangan menghitung ulang atau menambah klaim sendiri.
-- Jika poinnya banyak, pilih yang paling berdampak agar muat 60 detik.
-- Variasikan susunan kalimat agar nama HP tidak terdengar kaku atau diulang berdempetan.
+- Jika ada poin yang turun (downgrade), tetap sebutkan di bagiannya dengan jujur dan netral beserta efeknya.
+- Jika data suatu bagian tidak ada di MATERI, lewati bagian atau detail tersebut.
+- Gunakan hanya data dan persentase dari MATERI. Jangan menambah klaim sendiri. Satu-satunya hitungan yang boleh dibuat adalah selisih harga.
+- Gunakan bahasa awam dan jelaskan angka teknis sebagai manfaat nyata.
+- Tulis satuan sesuai cara dibaca: "persen", "Hertz", "em a ha".
+- Variasikan susunan kalimat agar tidak kaku.
 
 MATERI:
-[tempel data HP 1, HP 2, dan persentase perbedaan di sini]
+[tempel data HP 1, HP 2, harga, dan persentase perbedaan di sini]

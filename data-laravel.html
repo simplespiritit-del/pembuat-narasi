@@ -65,6 +65,10 @@
       button {
         cursor: pointer;
       }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
       textarea {
         width: 100%;
         font-size: 0.9rem;
@@ -179,6 +183,9 @@
       ></textarea>
       <p>
         <button id="copy" type="button">Copy</button>
+        <button id="send" type="button" disabled>
+          Teruskan ke Generator Narasi
+        </button>
         <button id="reload" type="button">Muat ulang data</button>
       </p>
     </main>
@@ -610,6 +617,7 @@
         const a = find("hp1"),
           b = find("hp2");
         $("visual").style.display = a && b ? "block" : "none";
+        $("send").disabled = !(a && b);
         if (!a || !b) {
           $("prompt").value = [
             !a && "Menunggu HP 1...",
@@ -632,6 +640,17 @@
 
       $("hp1").oninput = $("hp2").oninput = update;
       $("reload").onclick = load;
+      // Kirim isi textarea ke kolom Materi di make-narasi.html
+      $("send").onclick = () => {
+        try {
+          localStorage.setItem("materiDariData", $("prompt").value);
+        } catch (e) {
+          $("status").textContent =
+            "Data gagal dikirim. Pakai tombol Copy, lalu tempel di kolom Materi.";
+          return;
+        }
+        location.href = "make-narasi.html";
+      };
       $("copy").onclick = async () => {
         try {
           await navigator.clipboard.writeText($("prompt").value);

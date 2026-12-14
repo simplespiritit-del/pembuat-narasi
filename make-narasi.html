@@ -718,6 +718,14 @@
         "cAset",
         "cContoh",
       ].forEach((id) => $(id).addEventListener("input", build));
+      // Terima data yang diteruskan dari data-laravel.html (dipakai sekali)
+      try {
+        const kiriman = localStorage.getItem("materiDariData");
+        if (kiriman) {
+          $("materi").value = kiriman;
+          localStorage.removeItem("materiDariData");
+        }
+      } catch (e) {}
       init();
     </script>
   </body>
