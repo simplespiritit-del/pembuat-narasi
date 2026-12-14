@@ -1,34 +1,39 @@
-Buatkan narasi voice over video upgrade HP berdurasi 60 detik, format teks biasa tanpa penanda scene atau durasi.
+Buatkan narasi voice over video upgrade HP berdurasi 60 detik (130–150 kata), format teks biasa tanpa penanda scene atau durasi.
 
 SUDUT PANDANG:
-Narasi ditulis dari sudut pandang HP kedua (HP baru).
+- Narasi diceritakan dari sudut pandang HP 2 (HP baru), seolah HP 2 sedang memperkenalkan dirinya sendiri.
+- DILARANG memakai kata ganti orang pertama: "saya", "aku", "gua", "gue", "kami", termasuk akhiran "-ku".
+- HP 2 selalu menyebut dirinya dengan nama HP-nya, dan menyebut HP 1 dengan nama HP-nya.
+- Contoh SALAH: "Kameraku naik 20 persen dibanding pendahuluku."
+- Contoh BENAR: "Kamera [nama HP 2] naik 20 persen dibanding [nama HP 1], jadi foto malam lebih jelas."
 
 STRUKTUR:
 
 1. Pembuka
-Ikuti panduan hook jika ada di prompt ini, jika tidak ada buat hook singkat dari perbedaan paling menonjol.
+Ikuti panduan hook jika ada di prompt ini. Jika tidak ada, buat hook singkat dari perbedaan paling menonjol.
 
-2. Poin yang mengalami UPGRADE
-Untuk setiap poin yang naik, sebutkan:
+2. Poin yang UPGRADE
+Untuk setiap poin, sebutkan:
 - Nama poinnya (misalnya kamera, baterai, performa)
-- Naik berapa persen dibanding HP 1
+- Persentase kenaikan dibanding HP 1
 - Efeknya bagi pengguna sehari-hari
 
-3. Poin yang mengalami DOWNGRADE
-Jika ada, perlakukan dengan cara yang sama: nama poin, turun berapa persen, dan efeknya. HP 2 mengakuinya dengan jujur dan netral. Jika tidak ada downgrade, lewati bagian ini.
+3. Poin yang DOWNGRADE
+Sebutkan nama poin, persentase penurunan, dan efeknya, dengan jujur dan netral. Jika tidak ada downgrade, lewati bagian ini.
 
 4. Kesimpulan
-Sampaikan persentase upgrade secara keseluruhan dari data. Lalu HP 2 memberi satu saran untuk audiens (upgrade layak untuk siapa), atau melempar satu pertanyaan yang memancing komentar.
+Sampaikan persentase upgrade keseluruhan sesuai data. Lalu beri satu saran (upgrade ini layak untuk siapa) atau satu pertanyaan spesifik yang memancing komentar.
 
-5. Penutup: ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk info simple selanjutnya."
+5. Penutup
+Ikuti bagian ajakan jika ada di prompt ini (ajakan checkout dulu, lalu ajakan follow). Jika tidak ada ajakan follow, akhiri dengan: "Follow Simple Spirit untuk info simple selanjutnya."
 
 ATURAN:
-- Konsisten memakai sudut pandang HP 2 dari awal sampai akhir. Kalimat penutup tidak perlu memakai sudut pandang HP 2.
 - Sebut nama HP di setiap penjelasan agar penonton tidak bingung mana yang lama dan mana yang baru.
-- Sebut persentase di setiap poin yang punya persentase di materi, bukan hanya performa. Jika tidak ada, sebutkan poinnya tanpa persentase.
+- Sebut persentase di setiap poin yang punya persentase di materi. Jika tidak ada, sebutkan poinnya tanpa persentase.
 - Gunakan bahasa awam dan terjemahkan angka teknis menjadi manfaat nyata.
-- Hanya gunakan data dan persentase yang diberikan. Jangan menghitung ulang atau menambah klaim sendiri.
-- Jika ada banyak poin, pilih yang paling berdampak agar muat 60 detik.
+- Hanya gunakan data dan persentase dari MATERI. Jangan menghitung ulang atau menambah klaim sendiri.
+- Jika poinnya banyak, pilih yang paling berdampak agar muat 60 detik.
+- Variasikan susunan kalimat agar nama HP tidak terdengar kaku atau diulang berdempetan.
 
-DATA:
-Data HP 1, HP 2, dan persentase perbedaan diambil dari bagian MATERI di bawah.
+MATERI:
+[tempel data HP 1, HP 2, dan persentase perbedaan di sini]
