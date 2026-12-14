@@ -286,6 +286,13 @@
             <label class="f" for="struktur">Struktur narasi</label>
             <select id="struktur"></select>
             <p class="hint" id="strukturHint"></p>
+            <label class="chk"
+              ><input type="checkbox" id="cHook" checked /><span
+                >Pakai panduan hook (hook.txt)<small
+                  >Pilihan ini diingat untuk tiap struktur.</small
+                ></span
+              ></label
+            >
             <label class="f" for="jenis" style="margin-top: 12px"
               >Jenis konten</label
             >
@@ -543,16 +550,27 @@
           [HOOK.pre, ...blocks, ...segs, note].filter(Boolean).join("\n\n")
         );
       }
+      // Pilihan pakai hook disimpan per struktur; awalnya mengikuti kolom pakai_hook.
+      let PILIHAN_HOOK = {};
+      try {
+        PILIHAN_HOOK = JSON.parse(localStorage.getItem("pilihanHook")) || {};
+      } catch (e) {}
+      function hookAktif() {
+        const k = $("struktur").value;
+        if (k in PILIHAN_HOOK) return PILIHAN_HOOK[k];
+        return STRUK[k] ? STRUK[k].hook : true;
+      }
       function build() {
         const materi = $("materi").value.trim();
         const ck = $("cCheckout").checked,
           fl = $("cFollow").checked;
         const st = STRUK[$("struktur").value] || null;
-        const useHook = !st || st.hook;
+        const useHook = hookAktif();
+        $("cHook").checked = useHook;
+        $("cContoh").disabled = !!st && !st.contoh;
         $("jenis").disabled = !useHook;
         $("strukturHint").textContent = st
-          ? "Struktur ini menggantikan struktur 60 detik umum" +
-            (st.hook ? "." : " dan panduan hook.")
+          ? "Struktur ini menggantikan struktur 60 detik umum."
           : "";
         const out = [S.aturan];
         if (st) {
@@ -561,47 +579,26 @@
               st.label.toUpperCase() +
               " ===\n" +
               st.text +
-              "\n\nPRIORITAS STRUKTUR: Struktur narasi ini menggantikan bagian STRUKTUR 60 DETIK dan batas jumlah kata pada aturan umum di atas. Ikuti urutan bagian, judul, sudut pandang, dan jumlah kata yang tertulis di struktur ini. Jika struktur tidak menyebut jumlah kata, tulis narasi yang muat sekitar 60 detik. Judul yang diminta struktur boleh ditulis walaupun aturan umum menyebut tanpa judul. Aturan lain tetap berlaku: gaya bahasa, penulisan angka dengan kata, satu kalimat per baris, aturan data, serta kata dan klaim yang dihindari. Data produk ada di bagian MATERI di bawah.",
+              "\n\nPRIORITAS STRUKTUR: Struktur narasi ini menggantikan urutan pada bagian STRUKTUR 60 DETIK di atas. Jumlah kata tetap mengikuti aturan umum, kecuali struktur ini menyebut angka lain. Ikuti urutan bagian, judul, dan sudut pandang yang tertulis di struktur ini. Judul yang diminta struktur boleh ditulis walaupun aturan umum menyebut tanpa judul. Aturan lain tetap berlaku: gaya bahasa, penulisan angka dengan kata, satu kalimat per baris, aturan data, serta kata dan klaim yang dihindari. Data produk ada di bagian MATERI di bawah.",
           );
         }
         if (useHook) out.push("=== PANDUAN HOOK ===\n" + hookText());
         else
           $("jenisHint").textContent =
-            "Tidak dipakai: struktur terpilih sudah punya pembuka sendiri.";
-        if (st) {
-          // Penutup "Follow Simple Spirit" sudah ada di struktur, jadi ajakan follow tidak diambil dari ajakan_follow.txt.
-          if (ck)
-            out.push(
-              "=== AJAKAN CHECKOUT ===\n" +
-                S.checkout +
-                (fl
-                  ? "\n\nDengan struktur ini, sisipkan ajakan checkout setelah kesimpulan, lalu akhiri dengan penutup Follow Simple Spirit dari struktur persis seperti tertulis."
-                  : "\n\nDengan struktur ini, abaikan penutup Follow Simple Spirit dari struktur. Akhiri narasi dengan ajakan checkout setelah kesimpulan."),
-            );
-          else if (fl)
-            out.push(
-              "=== AJAKAN ===\nJangan menyebut link, pembelian, atau ajakan checkout dalam narasi. Penutup mengikuti struktur.",
-            );
-          else
-            out.push(
-              "=== AJAKAN ===\nJangan menambahkan ajakan checkout maupun ajakan follow, dan jangan menyebut link atau pembelian. Abaikan penutup Follow Simple Spirit dari struktur. Akhiri narasi dengan kesimpulan.",
-            );
-        } else {
-          if (ck) out.push("=== AJAKAN CHECKOUT ===\n" + S.checkout);
-          if (fl) out.push("=== AJAKAN FOLLOW ===\n" + S.follow);
-          if (!ck && !fl)
-            out.push(
-              "=== AJAKAN ===\nJangan menambahkan ajakan checkout maupun ajakan follow, dan jangan menyebut link atau pembelian. Akhiri narasi dengan kesimpulan.",
-            );
-          else if (!ck)
-            out.push(
-              "Jangan menyebut link, pembelian, atau ajakan checkout dalam narasi.",
-            );
-          else if (!fl)
-            out.push(
-              "Jangan menambahkan ajakan follow. Akhiri narasi dengan ajakan checkout.",
-            );
-        }
+            "Panduan hook tidak dipakai.";
+        if (ck) out.push("=== AJAKAN CHECKOUT ===\n" + S.checkout);
+        if (fl) out.push("=== AJAKAN FOLLOW ===\n" + S.follow);
+        const larangan = [];
+        if (!ck)
+          larangan.push(
+            "Jangan menyebut link, pembelian, atau ajakan checkout dalam narasi.",
+          );
+        if (!fl)
+          larangan.push(
+            "Jangan menambahkan ajakan follow, termasuk kalimat penutup Follow Simple Spirit dari struktur.",
+          );
+        if (larangan.length)
+          out.push("=== BATASAN AJAKAN ===\n" + larangan.join("\n"));
         if ($("cAset").checked && S.aset)
           out.push("=== ASET VISUAL ===\n" + S.aset);
         document
@@ -698,6 +695,13 @@
       };
       window.addEventListener("appinstalled", () => {
         $("pasang").hidden = true;
+      });
+      $("cHook").addEventListener("change", () => {
+        PILIHAN_HOOK[$("struktur").value] = $("cHook").checked;
+        try {
+          localStorage.setItem("pilihanHook", JSON.stringify(PILIHAN_HOOK));
+        } catch (e) {}
+        build();
       });
       $("jenis").addEventListener("change", () => {
         $("cCheckout").checked = $("jenis").value === "affiliate";
