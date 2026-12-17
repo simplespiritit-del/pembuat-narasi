@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pencarian HP</title>
+    <meta name="theme-color" content="#0f766e" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef1f4;
+        --card: #ffffff;
+        --fg: #14212b;
+        --mut: #5d6b78;
+        --box: #f1f3f5;
+        --line: #c9d2db;
+        --ac: #0f766e;
+        --err: #b42318;
+        --mono:
+          ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0e151b;
+          --card: #151f28;
+          --fg: #e6edf3;
+          --mut: #93a1ae;
+          --box: #1d2933;
+          --line: #2a3844;
+          --ac: #3fb8a8;
+          --err: #ff8a7a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+      }
+      h1 {
+        text-align: center;
+        margin: 0 0 4px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: var(--ac);
+        font-family: var(--mono);
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .filters .full {
+        grid-column: 1 / -1;
+      }
+      @media (max-width: 700px) {
+        .filters {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 3px;
+        color: var(--mut);
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        color: var(--fg);
+        background: var(--box);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 10px;
+        width: 100%;
+        min-width: 0;
+      }
+      button {
+        width: auto;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      #status {
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--mut);
+        margin: 0 0 12px;
+      }
+      #status.err {
+        color: var(--err);
+      }
+      .wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      th {
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        color: var(--mut);
+        cursor: pointer;
+        user-select: none;
+      }
+      th[aria-sort="ascending"]::after {
+        content: " ▲";
+      }
+      th[aria-sort="descending"]::after {
+        content: " ▼";
+      }
+      td.c,
+      th.c {
+        text-align: center;
+      }
+      tbody tr:hover {
+        background: var(--box);
+      }
+      a.nama,
+      a.thn {
+        color: var(--ac);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.thn {
+        font-weight: 400;
+      }
+      a.nama:hover,
+      a.thn:hover {
+        text-decoration: underline;
+      }
+      .pager {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 12px;
+        font-size: 0.9rem;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        padding: 10px 18px;
+        border-radius: 8px;
+        color: #fff;
+        background: #198754;
+        display: none;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">&larr; Dashboard</a>
+      <h1>Pencarian HP</h1>
+      <p id="status" role="status">Memuat data dari Google Sheets...</p>
+
+      <section class="card filters">
+        <div class="full">
+          <label for="q">Pencarian cepat</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari nama smartphone, chipset, dll..."
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label for="thn">Tahun rilis (min)</label>
+          <input id="thn" type="number" placeholder="Contoh: 2025" />
+        </div>
+        <div>
+          <label for="ada">Ketersediaan</label>
+          <select id="ada">
+            <option value="">Semua</option>
+            <option value="1">Ada</option>
+            <option value="0">Tidak ada</option>
+          </select>
+        </div>
+        <div>
+          <label for="hmin">Harga minimal</label>
+          <input id="hmin" type="number" placeholder="0" />
+        </div>
+        <div>
+          <label for="hmax">Harga maksimal</label>
+          <input id="hmax" type="number" placeholder="20000000" />
+        </div>
+        <div class="full">
+          <label for="sort">Urutkan berdasarkan</label>
+          <select id="sort">
+            <option value="overall:desc">All Rounder (tertinggi)</option>
+            <option value="antutu:desc">AnTuTu (tertinggi)</option>
+            <option value="camera:desc">Kamera (tertinggi)</option>
+            <option value="harga:asc">Harga termurah</option>
+            <option value="harga:desc">Harga termahal</option>
+            <option value="tahun:desc">Tahun terbaru</option>
+            <option value="nama:asc">Nama (A-Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-k="nama">NAMA</th>
+                <th data-k="tahun" class="c">TAHUN</th>
+                <th data-k="harga">HARGA</th>
+                <th data-k="antutu" class="c">ANTUTU</th>
+                <th data-k="camera" class="c">KAMERA</th>
+                <th data-k="overall" class="c">ALL ROUNDER</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prev" type="button">&laquo; Sebelumnya</button>
+          <span id="info"></span>
+          <button id="next" type="button">Berikutnya &raquo;</button>
+          <button id="reload" type="button">Muat ulang data</button>
+        </div>
+      </section>
+    </main>
+    <div id="toast"></div>
+
+    <script>
+      // Sumber data sama dengan data-hp.html dan data-laravel.html
+      const SHEET_ID = "179lVPxDattaRUXV2PpfDkn9dalzB80NTG7OC4vz6fmo";
+      const GID = "0";
+      const URLS = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&gid=${GID}`,
+      ];
+      const PAGE = 10;
+      const $ = (id) => document.getElementById(id);
+      let data = []; // baris sheet + skor hasil hitung
+      let view = []; // hasil filter + urut
+      let page = 0;
+      let sortKey = "overall",
+        sortDir = "desc";
+
+      // ---------- Memuat data ----------
+      function parseCSV(text) {
+        const rows = [[]];
+        let cell = "",
+          quoted = false;
+        text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (quoted) {
+            if (c === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else if (c === '"') quoted = false;
+            else cell += c;
+          } else if (c === '"') quoted = true;
+          else if (c === ",") {
+            rows.at(-1).push(cell);
+            cell = "";
+          } else if (c === "\n") {
+            rows.at(-1).push(cell);
+            cell = "";
+            rows.push([]);
+          } else cell += c;
+        }
+        rows.at(-1).push(cell);
+        const head = rows.shift().map((h) => h.trim());
+        return rows
+          .map((r) =>
+            Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])),
+          )
+          .filter((r) => r["Nama Smartphone"]);
+      }
+
+      function loadScript() {
+        return new Promise((resolve, reject) => {
+          const tag = document.createElement("script");
+          const timer = setTimeout(
+            () => done(reject, new Error("Waktu habis")),
+            20000,
+          );
+          function done(fn, value) {
+            clearTimeout(timer);
+            tag.remove();
+            fn(value);
+          }
+          window.terimaSheet = (res) =>
+            res.status === "error"
+              ? done(reject, new Error("Akses ditolak"))
+              : done(resolve, res.table);
+          tag.onerror = () => done(reject, new Error("Tidak bisa terhubung"));
+          tag.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&headers=1&tqx=responseHandler:terimaSheet&t=${Date.now()}`;
+          document.head.append(tag);
+        });
+      }
+
+      function tableToCSV(table) {
+        const head = table.cols.map((c) => c.label);
+        const video = { 60: "1080", 80: "2K", 90: "4K", 100: "8K" };
+        const rows = table.rows.map((r) => {
+          const o = head.map((h, i) => String(r.c[i]?.v ?? ""));
+          const i = head.indexOf("Rekaman Video");
+          if (i >= 0 && !o[i])
+            o[i] = video[o[head.indexOf("Skor Rekaman Video")]] || "";
+          return o;
+        });
+        return [head, ...rows]
+          .map((r) => r.map((v) => `"${v.replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+      }
+
+      async function load() {
+        $("status").className = "";
+        $("status").textContent = "Memuat data dari Google Sheets...";
+        for (const url of location.protocol === "file:" ? [] : URLS) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(res.status);
+            use(await res.text());
+            return;
+          } catch (e) {
+            console.warn(url, e);
+          }
+        }
+        try {
+          use(tableToCSV(await loadScript()));
+        } catch (e) {
+          $("status").className = "err";
+          $("status").textContent =
+            `Gagal memuat (${e.message}). Periksa internet lalu klik "Muat ulang data".`;
+        }
+      }
+
+      // ---------- Helper ----------
+      const num = (v) => {
+        let t = String(v ?? "").trim();
+        if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");
+        return Number(t.replace(",", ".")) || 0;
+      };
+      const rp = (v) => num(v).toLocaleString("id-ID");
+      const yes = (v) => /^(ya|ada|1|true|tersedia)$/i.test((v || "").trim());
+      const esc = (v) =>
+        String(v).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const round = (n) => Math.round(n + 1e-9);
+
+      // Nama kolom tahun/ketersediaan dicari otomatis karena bisa beda penamaan di sheet
+      let COL_TAHUN = null,
+        COL_ADA = null;
+      const findCol = (row, names) =>
+        names.find((n) => n in row) ||
+        Object.keys(row).find((k) =>
+          names.some((n) => k.toLowerCase() === n.toLowerCase()),
+        ) ||
+        null;
+
+      // ---------- Skor (bobot sama dengan data-laravel.html / SmartphonePromptService) ----------
+      const BOBOT = {
+        chipset: 0.3125,
+        camera: 0.1875,
+        display: 0.1875,
+        battery: 0.125,
+        memory: 0.125,
+        fitur: 0.0625,
+      };
+      const W = {
+        chipset: [["Skor AnTuTu", 1]],
+        memory: [
+          ["Skor RAM", 0.25],
+          ["Skor Tipe RAM", 0.25],
+          ["Skor Storage", 0.25],
+          ["Skor Tipe Storage", 0.25],
+        ],
+        camera: [
+          ["Skor Sensor", 0.45],
+          ["Skor Stabilisasi", 0.2],
+          ["Skor Kamera Utama", 0.1],
+          ["Skor Zoom", 0.1],
+          ["Skor Rekaman Video", 0.05],
+          ["Skor Kamera Depan", 0.05],
+          ["Skor Kamera Kedua", 0.05],
+        ],
+        display: [
+          ["Skor Tipe Layar", 0.4],
+          ["Skor Refresh Rate", 0.3],
+          ["Skor Kecerahan", 0.2],
+          ["Skor Pelindung Layar", 0.1],
+        ],
+        battery: [
+          ["Skor Baterai", 0.4],
+          ["Skor Cable Charger", 0.4],
+          ["Skor Wireless Charger", 0.1],
+          ["Skor Bypass Charging", 0.1],
+        ],
+        fitur: [
+          ["Skor Nilai Fitur", 0.7],
+          ["Skor Tahun", 0.1],
+          ["Skor IP Rating", 0.1],
+          ["Skor OS", 0.05],
+          ["Skor NFC", 0.05],
+        ],
+      };
+      function skor(s) {
+        const sc = {};
+        for (const k in W)
+          sc[k] = round(W[k].reduce((t, [c, w]) => t + num(s[c]) * w, 0));
+        const overall = round(
+          Object.entries(BOBOT).reduce((t, [k, w]) => t + sc[k] * w, 0),
+        );
+        return { camera: sc.camera, overall };
+      }
+
+      function use(text) {
+        const rows = parseCSV(text);
+        if (!rows.length || !("Skor AnTuTu" in rows[0]))
+          throw new Error("Kolom tidak sesuai");
+        COL_TAHUN = findCol(rows[0], [
+          "Tahun Rilis",
+          "Tahun",
+          "Rilis",
+          "Tahun rilis",
+        ]);
+        COL_ADA = findCol(rows[0], [
+          "Ketersediaan",
+          "Tersedia",
+          "Availability",
+        ]);
+        data = rows.map((s) => {
+          const k = skor(s);
+          return {
+            s,
+            nama: s["Nama Smartphone"],
+            tahun: COL_TAHUN ? num(s[COL_TAHUN]) : 0,
+            ada: COL_ADA ? (yes(s[COL_ADA]) ? 1 : 0) : null,
+            harga: num(s["Harga"]),
+            antutu: num(s["AnTuTu"]),
+            camera: k.camera,
+            overall: k.overall,
+          };
+        });
+        // Filter yang kolomnya tidak ada di sheet dimatikan
+        $("thn").disabled = !COL_TAHUN;
+        $("ada").disabled = !COL_ADA;
+        $("status").textContent =
+          `${data.length} smartphone dimuat.` +
+          (COL_TAHUN ? "" : " (Kolom tahun tidak ditemukan di sheet.)") +
+          (COL_ADA ? "" : " (Kolom ketersediaan tidak ditemukan di sheet.)");
+        page = 0;
+        render();
+      }
+
+      // ---------- Teks spesifikasi (sama dengan data-hp.html) ----------
+      const row = (label, ...parts) => {
+        const p = parts.filter((x) => x !== "" && x != null);
+        return p.length ? `- ${label}: ${p.join(" ")}` : "";
+      };
+      const withUnit = (v, unit) => (v ? `${v} ${unit}` : "");
+      const watt = (v) =>
+        v === "" ? "" : num(v) === 0 ? "Tidak ada" : `${v} W`;
+
+      function specText(s) {
+        const g = (c) => (s[c] || "").trim();
+        const sections = [
+          ["Harga", [g("Harga") && `- Harga: Rp ${rp(g("Harga"))}`]],
+          [
+            "Chipset",
+            [
+              row("Chipset", g("Chipset")),
+              row("Skor AnTuTu", g("AnTuTu") && rp(g("AnTuTu"))),
+            ],
+          ],
+          [
+            "Memory",
+            [
+              row("RAM", withUnit(g("RAM"), "GB"), g("Tipe RAM")),
+              row("Storage", withUnit(g("Storage"), "GB"), g("Tipe Storage")),
+            ],
+          ],
+          [
+            "Kamera",
+            [
+              row("Kamera utama", withUnit(g("Kamera Utama (MP)"), "MP")),
+              row("Sensor", g("Sensor")),
+              row("Stabilisasi", g("Stabilisasi")),
+              row("Zoom", g("Zoom")),
+              row("Kamera kedua", withUnit(g("Kamera Kedua (MP)"), "MP")),
+              row("Kamera depan", withUnit(g("Kamera Depan (MP)"), "MP")),
+              row("Rekaman video", g("Rekaman Video")),
+            ],
+          ],
+          [
+            "Layar",
+            [
+              row("Tipe layar", g("Tipe Layar")),
+              row("Refresh rate", withUnit(g("Refresh Rate"), "Hz")),
+              row("Kecerahan", withUnit(g("Kecerahan (Nits)"), "nits")),
+              row("Pelindung layar", g("Pelindung Layar")),
+            ],
+          ],
+          [
+            "Baterai",
+            [
+              row("Kapasitas", withUnit(g("Baterai"), "mAh")),
+              row("Charger kabel", watt(g("Cable Charger (W)"))),
+              row("Wireless charger", watt(g("Wireless Charger (W)"))),
+              row(
+                "Bypass charging",
+                g("Bypass Charging") &&
+                  (yes(g("Bypass Charging")) ? "Ya" : "Tidak"),
+              ),
+            ],
+          ],
+          [
+            "Fitur",
+            [
+              row("OS", g("OS")),
+              row("NFC", g("NFC") && (yes(g("NFC")) ? "Ada" : "Tidak ada")),
+              row("IP rating", g("IP Rating")),
+              row("Fitur tambahan", g("Fitur Tambahan")),
+            ],
+          ],
+        ];
+        const out = [s["Nama Smartphone"].toUpperCase(), ""];
+        for (const [title, lines] of sections) {
+          const l = lines.filter(Boolean);
+          if (l.length) out.push(title, ...l, "");
+        }
+        for (const k of ["Keunikan", "Kelebihan", "Kekurangan"])
+          if (g(k)) out.push(`${k}:`, g(k), "");
+        return out.join("\n").trim();
+      }
+
+      // ---------- Filter, urut, tampilkan ----------
+      function render() {
+        const q = $("q").value.trim().toLowerCase();
+        const thn = parseInt($("thn").value, 10);
+        const hmin = parseInt($("hmin").value, 10);
+        const hmax = parseInt($("hmax").value, 10);
+        const ada = $("ada").value;
+
+        view = data.filter((d) => {
+          if (q && !Object.values(d.s).join(" ").toLowerCase().includes(q))
+            return false;
+          if (!isNaN(thn) && COL_TAHUN && d.tahun < thn) return false;
+          if (!isNaN(hmin) && d.harga < hmin) return false;
+          if (!isNaN(hmax) && d.harga > hmax) return false;
+          if (ada !== "" && COL_ADA && String(d.ada) !== ada) return false;
+          return true;
+        });
+
+        const dir = sortDir === "asc" ? 1 : -1;
+        view.sort((a, b) =>
+          sortKey === "nama"
+            ? dir * a.nama.localeCompare(b.nama, "id")
+            : dir * (a[sortKey] - b[sortKey]),
+        );
+
+        const pages = Math.max(1, Math.ceil(view.length / PAGE));
+        page = Math.min(page, pages - 1);
+        const slice = view.slice(page * PAGE, page * PAGE + PAGE);
+
+        $("rows").innerHTML = slice.length
+          ? slice
+              .map(
+                (d) => `<tr>
+          <td><a href="#" class="nama" data-n="${esc(d.nama)}" title="Kirim ke Generator Narasi">${esc(d.nama)}</a></td>
+          <td class="c">${
+            COL_TAHUN
+              ? `<a href="#" class="thn" data-n="${esc(d.nama)}" title="Klik untuk download data (.txt)">${d.tahun || "-"}</a>`
+              : "-"
+          }</td>
+          <td>Rp ${d.harga.toLocaleString("id-ID")}</td>
+          <td class="c">${d.antutu.toLocaleString("id-ID")}</td>
+          <td class="c">${d.camera}</td>
+          <td class="c">${d.overall}</td></tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="6" style="text-align:center">Tidak ada data yang cocok.</td></tr>`;
+
+        $("info").textContent =
+          `Halaman ${page + 1} dari ${pages} (${view.length} HP)`;
+        $("prev").disabled = page === 0;
+        $("next").disabled = page >= pages - 1;
+        document.querySelectorAll("th[data-k]").forEach((th) => {
+          if (th.dataset.k === sortKey)
+            th.setAttribute(
+              "aria-sort",
+              sortDir === "asc" ? "ascending" : "descending",
+            );
+          else th.removeAttribute("aria-sort");
+        });
+      }
+
+      function toast(msg, isErr) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.style.background = isErr ? "#dc3545" : "#198754";
+        t.style.display = "block";
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => (t.style.display = "none"), 2200);
+      }
+
+      const safeFileName = (n) => String(n).replace(/[\\/:*?"<>|]/g, "").trim();
+      const findHP = (n) => data.find((d) => d.nama === n);
+
+      // ---------- Event ----------
+      for (const id of ["q", "thn", "hmin", "hmax"])
+        $(id).addEventListener("input", () => ((page = 0), render()));
+      $("ada").onchange = () => ((page = 0), render());
+
+      $("sort").onchange = () => {
+        [sortKey, sortDir] = $("sort").value.split(":");
+        page = 0;
+        render();
+      };
+      // Klik judul kolom untuk mengurutkan
+      document.querySelectorAll("th[data-k]").forEach((th) => {
+        th.onclick = () => {
+          const k = th.dataset.k;
+          sortDir =
+            k === sortKey
+              ? sortDir === "asc"
+                ? "desc"
+                : "asc"
+              : k === "nama" || k === "harga"
+                ? "asc"
+                : "desc";
+          sortKey = k;
+          page = 0;
+          render();
+        };
+      });
+      $("prev").onclick = () => (page--, render());
+      $("next").onclick = () => (page++, render());
+      $("reload").onclick = load;
+
+      $("rows").addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (!a) return;
+        e.preventDefault();
+        const d = findHP(a.dataset.n);
+        if (!d) return;
+        const text = specText(d.s);
+        if (a.classList.contains("thn")) {
+          // Download spesifikasi sebagai .txt
+          const url = URL.createObjectURL(
+            new Blob([text], { type: "text/plain;charset=utf-8" }),
+          );
+          const dl = document.createElement("a");
+          dl.href = url;
+          dl.download = `data ${safeFileName(d.nama)}.txt`;
+          document.body.append(dl);
+          dl.click();
+          dl.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast("Data HP berhasil diunduh ✓");
+        } else {
+          // Kirim ke kolom Materi di make-narasi.html (sama seperti data-hp.html)
+          try {
+            localStorage.setItem("materiDariData", text);
+          } catch (err) {
+            toast("Data gagal dikirim ke generator", true);
+            return;
+          }
+          location.href = "make-narasi.html";
+        }
+      });
+
+      // Urutan awal sama dengan dropdown
+      [sortKey, sortDir] = $("sort").value.split(":");
+      load();
+    </script>
+  </body>
+</html>
